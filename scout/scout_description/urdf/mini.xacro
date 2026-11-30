@@ -37,16 +37,16 @@
                     xyz="0 0 0.0"
                     rpy="1.57 0 -1.57" />
             <geometry>
-                <mesh filename="file://$(find scout_description)/meshes/scout_mini_base_link2.dae" />
+                <mesh filename="package://scout_description/meshes/scout_mini_base_link2.dae" />
             </geometry>
         </visual>
         <collision>
             <origin
                     xyz="0 0 0"
-                    rpy="1.57 0 1.57" />
+                    rpy="1.57 0 -1.57" />
           <geometry>
             <mesh
-              filename="file://$(find scout_description)/meshes/scout_mini_base_link2.dae" />
+              filename="package://scout_description/meshes/scout_mini_base_link2.dae" />
           </geometry>
         </collision>
     </link>
@@ -61,7 +61,10 @@
         <inertial>
             <mass value="60" />
             <origin xyz="0.0 0.0 0.0" />
-            <inertia ixx="2.288641" ixy="0" ixz="0" iyy="5.103976" iyz="0" izz="3.431465" />
+            <!-- solid box inertia from base size -->
+            <inertia ixx="${60*(base_y_size*base_y_size+base_z_size*base_z_size)/12}" ixy="0" ixz="0"
+                     iyy="${60*(base_x_size*base_x_size+base_z_size*base_z_size)/12}" iyz="0"
+                     izz="${60*(base_x_size*base_x_size+base_y_size*base_y_size)/12}" />
         </inertial>
     </link>
 

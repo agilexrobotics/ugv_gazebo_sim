@@ -525,12 +525,15 @@
       <material>Gazebo/Grey </material>
       </gazebo>
 
+  <!-- ROS1-only plugin (gazebo_ros_control / steer_bot_hardware_gazebo) cannot load on ROS2 Humble.
+       For simulation use hunter_se_gazebo/xacro/hunter_se_gazebo.xacro (gazebo_ros_ackermann_drive).
   <gazebo>
     <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
       <robotSimType>steer_bot_hardware_gazebo/SteerBotHardwareGazebo</robotSimType>
       <legacyModeNS>false</legacyModeNS>
     </plugin>
   </gazebo>
+  -->
 
 
 

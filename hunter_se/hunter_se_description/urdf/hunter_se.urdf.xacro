@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AgileX Hunter SE - parametric URDF.
+
+  Spec inputs (from the vehicle datasheet):
+    wheelbase 550 mm, track 520 mm, overall 820 x 640 x 310 mm,
+    total mass 40 kg, front wheel 1.7 kg each, rear wheel 4.4 kg each.
+    wheel outer diameter 270 mm, wheel width 80 mm.
+  Reused from hunter_se_description.xacro / hunter_se_gazebo.xacro:
+    meshes, base_link CoM, chassis mesh origin,
+    steering limit 0.52 rad, Ackermann plugin settings, joint names.
+
+  Frames follow REP-103 (x forward, y left, z up). Every wheel spins about +y of
+  base_link, and both steering joints turn about +z (positive = turn left).
+-->
+<robot name="hunter_se" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ===================== Parameters ===================== -->
+  <!-- Spec -->
+  <xacro:property name="wheelbase"         value="0.550"/>
+  <xacro:property name="track"             value="0.520"/>
+  <xacro:property name="body_length"       value="0.820"/>
+  <xacro:property name="body_width"        value="0.640"/>
+  <xacro:property name="body_height"       value="0.310"/>
+  <xacro:property name="total_mass"        value="40.0"/>
+  <xacro:property name="front_wheel_mass"  value="1.7"/>
+  <xacro:property name="rear_wheel_mass"   value="4.4"/>
+
+  <!-- Wheels (spec): outer diameter 270 mm, width 80 mm -->
+  <xacro:property name="wheel_radius"      value="${0.270/2}"/>
+  <xacro:property name="wheel_width"       value="0.080"/>
+
+  <!-- Wheel-centre placement relative to base_link (the chassis mesh origin).
+       Front axle x and wheel height are taken from the CAD export, averaged so all
+       four wheels sit on the same plane. -->
+  <xacro:property name="front_axle_x"      value="0.3412"/>
+  <xacro:property name="rear_axle_x"       value="${front_axle_x - wheelbase}"/>
+  <xacro:property name="wheel_z"           value="-0.155"/>
+
+  <!-- Steering -->
+  <xacro:property name="max_steer"         value="0.52"/>
+  <xacro:property name="steer_mass"        value="0.1"/>
+  <xacro:property name="steer_size"        value="0.05"/>
+  <!-- Virtual steering-wheel link required by gazebo_ros_ackermann_drive -->
+  <xacro:property name="steering_wheel_mass" value="0.01"/>
+
+  <!-- Drive limits: ~5.5 m/s at the rim -->
+  <xacro:property name="wheel_max_vel"     value="40.0"/>
+  <xacro:property name="wheel_max_effort"  value="50.0"/>
+
+  <!-- Chassis gets whatever is left so the whole robot weighs total_mass -->
+  <xacro:property name="base_mass" value="${total_mass - 2*front_wheel_mass - 2*rear_wheel_mass - 2*steer_mass - steering_wheel_mass}"/>
+
+  <!-- ===================== Inertia macros ===================== -->
+  <!-- Solid box, principal axes aligned with the link frame -->
+  <xacro:macro name="box_inertia" params="m x y z">
+    <inertia ixx="${m*(y*y + z*z)/12}" ixy="0" ixz="0"
+             iyy="${m*(x*x + z*z)/12}" iyz="0"
+             izz="${m*(x*x + y*y)/12}"/>
+  </xacro:macro>
+
+  <!-- Solid cylinder whose axis is the link's local z -->
+  <xacro:macro name="cylinder_inertia" params="m r h">
+    <inertia ixx="${m*(3*r*r + h*h)/12}" ixy="0" ixz="0"
+             iyy="${m*(3*r*r + h*h)/12}" iyz="0"
+             izz="${m*r*r/2}"/>
+  </xacro:macro>
+
+  <!-- ===================== Base ===================== -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <!-- lifts base_link so the wheels touch z = 0 -->
+    <origin xyz="0 0 ${wheel_radius - wheel_z}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <!-- CoM from the SolidWorks export; inertia approximated as a solid box of the overall envelope -->
+      <origin xyz="0.0374 -0.0004 -0.0771" rpy="0 0 0"/>
+      <mass value="${base_mass}"/>
+      <xacro:box_inertia m="${base_mass}" x="${body_length}" y="${body_width}" z="${body_height}"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hunter_se_description/meshes/base_link.STL"/>
+      </geometry>
+      <material name="hunter_grey">
+        <color rgba="0.753 0.753 0.753 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://hunter_se_description/meshes/base_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ===================== Wheel macros ===================== -->
+  <!-- side: 1 = left, -1 = right.
+       Left wheels use rpy=(+pi/2,0,0) with axis -z, right wheels rpy=(-pi/2,0,0) with axis +z:
+       both resolve to +y in base_link, matching the existing mesh frames. -->
+  <xacro:macro name="hunter_wheel" params="name parent side mass mesh xyz">
+    <link name="${name}_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <xacro:cylinder_inertia m="${mass}" r="${wheel_radius}" h="${wheel_width}"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://hunter_se_description/meshes/${mesh}.STL"/>
+        </geometry>
+        <material name="hunter_tire">
+          <color rgba="0.224 0.224 0.224 1"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${name}_joint" type="continuous">
+      <parent link="${parent}"/>
+      <child link="${name}_link"/>
+      <origin xyz="${xyz}" rpy="${side*pi/2} 0 0"/>
+      <axis xyz="0 0 ${-side}"/>
+      <limit effort="${wheel_max_effort}" velocity="${wheel_max_vel}"/>
+      <dynamics damping="0.0" friction="0.0"/>
+    </joint>
+
+    <gazebo reference="${name}_link">
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+      <kp>10000000.0</kp>
+      <kd>1.0</kd>
+      <minDepth>0.001</minDepth>
+      <material>Gazebo/Black</material>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- Front steering knuckle: revolute about +z, carries the front wheel -->
+  <xacro:macro name="hunter_steer" params="name side">
+    <link name="${name}_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${steer_mass}"/>
+        <xacro:box_inertia m="${steer_mass}" x="${steer_size}" y="${steer_size}" z="${steer_size}"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.001 0.001 0.001"/>
+        </geometry>
+      </visual>
+    </link>
+
+    <joint name="${name}_joint" type="revolute">
+      <parent link="base_link"/>
+      <child link="${name}_link"/>
+      <origin xyz="${front_axle_x} ${side*track/2} ${wheel_z}" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${-max_steer}" upper="${max_steer}" effort="10" velocity="1.0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- ===================== Front axle (steered, passive) ===================== -->
+  <xacro:hunter_steer name="fr_steer_left"  side="1"/>
+  <xacro:hunter_steer name="fr_steer_right" side="-1"/>
+
+  <xacro:hunter_wheel name="fr_left"  parent="fr_steer_left_link"  side="1"
+                      mass="${front_wheel_mass}" mesh="fr_left_link"  xyz="0 0 0"/>
+  <xacro:hunter_wheel name="fr_right" parent="fr_steer_right_link" side="-1"
+                      mass="${front_wheel_mass}" mesh="fr_right_link" xyz="0 0 0"/>
+
+  <!-- ===================== Rear axle (driven) ===================== -->
+  <xacro:hunter_wheel name="re_left"  parent="base_link" side="1"
+                      mass="${rear_wheel_mass}" mesh="re_left_link"
+                      xyz="${rear_axle_x} ${track/2} ${wheel_z}"/>
+  <xacro:hunter_wheel name="re_right" parent="base_link" side="-1"
+                      mass="${rear_wheel_mass}" mesh="re_right_link"
+                      xyz="${rear_axle_x} ${-track/2} ${wheel_z}"/>
+
+  <!-- ===================== Virtual steering wheel (Ackermann plugin) ===================== -->
+  <link name="front_steer_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="${steering_wheel_mass}"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+  </link>
+
+  <joint name="front_steer_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="front_steer_link"/>
+    <origin xyz="${front_axle_x + 0.067} 0 -0.0856" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10"/>
+  </joint>
+
+  <!-- ===================== Gazebo ===================== -->
+  <gazebo reference="base_link">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="gazebo_ros_ackermann_drive" filename="libgazebo_ros_ackermann_drive.so">
+      <ros>
+        <remapping>cmd_vel:=cmd_vel</remapping>
+        <remapping>odom:=odom</remapping>
+        <remapping>distance:=distance</remapping>
+      </ros>
+      <update_rate>100.0</update_rate>
+
+      <front_left_joint>fr_left_joint</front_left_joint>
+      <front_right_joint>fr_right_joint</front_right_joint>
+      <rear_left_joint>re_left_joint</rear_left_joint>
+      <rear_right_joint>re_right_joint</rear_right_joint>
+      <left_steering_joint>fr_steer_left_joint</left_steering_joint>
+      <right_steering_joint>fr_steer_right_joint</right_steering_joint>
+      <steering_wheel_joint>front_steer_joint</steering_wheel_joint>
+
+      <max_steer>${max_steer}</max_steer>
+      <max_steering_angle>7.85</max_steering_angle>
+      <max_speed>${wheel_max_vel * wheel_radius}</max_speed>
+
+      <left_steering_pid_gain>1500 0 1</left_steering_pid_gain>
+      <left_steering_i_range>0 0</left_steering_i_range>
+      <right_steering_pid_gain>1500 0 1</right_steering_pid_gain>
+      <right_steering_i_range>0 0</right_steering_i_range>
+      <linear_velocity_pid_gain>1000 0 1</linear_velocity_pid_gain>
+      <linear_velocity_i_range>0 0</linear_velocity_i_range>
+
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <!-- wheel TF comes from robot_state_publisher via the joint_state plugin below -->
+      <publish_wheel_tf>false</publish_wheel_tf>
+      <publish_distance>true</publish_distance>
+
+      <odometry_frame>odom</odometry_frame>
+      <!-- base_footprint is the TF root, so odom must attach to it (attaching to base_link would give it two parents) -->
+      <robot_base_frame>base_footprint</robot_base_frame>
+    </plugin>
+
+    <plugin name="gazebo_ros_joint_state_publisher" filename="libgazebo_ros_joint_state_publisher.so">
+      <update_rate>50</update_rate>
+      <joint_name>fr_steer_left_joint</joint_name>
+      <joint_name>fr_steer_right_joint</joint_name>
+      <joint_name>fr_left_joint</joint_name>
+      <joint_name>fr_right_joint</joint_name>
+      <joint_name>re_left_joint</joint_name>
+      <joint_name>re_right_joint</joint_name>
+      <joint_name>front_steer_joint</joint_name>
+    </plugin>
+  </gazebo>
+
+</robot>

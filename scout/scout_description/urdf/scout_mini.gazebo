@@ -141,9 +141,11 @@ Reference:
 
 
 
-          <wheel_separation>0.451</wheel_separation>
-          <wheel_separation>0.451</wheel_separation>
+          <!-- wheel_separation derived from the including xacro's track property -->
+          <wheel_separation>${track}</wheel_separation>
+          <wheel_separation>${track}</wheel_separation>
 
+          <!-- TODO: verify against wheel.dae collision mesh; 0.08 looks too small for scout mini -->
           <wheel_diameter>0.08</wheel_diameter>
           <wheel_diameter>0.08</wheel_diameter>
 

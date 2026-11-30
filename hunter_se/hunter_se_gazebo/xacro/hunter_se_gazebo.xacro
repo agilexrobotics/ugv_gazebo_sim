@@ -27,7 +27,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="file://$(find hunter_se_description)/meshes/base_link.STL" />
+          filename="package://hunter_se_description/meshes/base_link.STL" />
       </geometry>
       <material
         name="">
@@ -41,7 +41,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="file://$(find hunter_se_description)/meshes/base_link.STL" />
+          filename="package://hunter_se_description/meshes/base_link.STL" />
       </geometry>
     </collision>
   </link>
@@ -124,7 +124,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="file://$(find hunter_se_description)/meshes/fr_left_link.STL" />
+          filename="package://hunter_se_description/meshes/fr_left_link.STL" />
       </geometry>
       <material
         name="">
@@ -138,7 +138,7 @@
         rpy="0 0 0" />
       <geometry>
         <!-- <mesh
-          filename="file://$(find hunter_se_description)/meshes/fr_left_link.STL" /> -->
+          filename="package://hunter_se_description/meshes/fr_left_link.STL" /> -->
           <cylinder radius="0.137" length="0.045"/>
       </geometry>
     </collision>
@@ -235,7 +235,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="file://$(find hunter_se_description)/meshes/fr_right_link.STL" />
+          filename="package://hunter_se_description/meshes/fr_right_link.STL" />
       </geometry>
       <material
         name="">
@@ -249,7 +249,7 @@
         rpy="0 0 0" />
       <geometry>
         <!-- <mesh
-          filename="file://$(find hunter_se_description)/meshes/fr_right_link.STL" /> -->
+          filename="package://hunter_se_description/meshes/fr_right_link.STL" /> -->
           <cylinder radius="0.137" length="0.045"/>
 
       </geometry>
@@ -293,7 +293,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="file://$(find hunter_se_description)/meshes/re_left_link.STL" />
+          filename="package://hunter_se_description/meshes/re_left_link.STL" />
       </geometry>
       <material
         name="">
@@ -307,7 +307,7 @@
         rpy="0 0 0" />
       <geometry>
         <!-- <mesh
-          filename="file://$(find hunter_se_description)/meshes/re_left_link.STL" /> -->
+          filename="package://hunter_se_description/meshes/re_left_link.STL" /> -->
           <cylinder radius="0.137" length="0.045"/>
 
       </geometry>
@@ -350,7 +350,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="file://$(find hunter_se_description)/meshes/re_right_link.STL" />
+          filename="package://hunter_se_description/meshes/re_right_link.STL" />
       </geometry>
       <material
         name="">
@@ -364,7 +364,7 @@
         rpy="0 0 0" />
       <geometry>
         <!-- <mesh
-          filename="file://$(find hunter_se_description)/meshes/re_right_link.STL" /> -->
+          filename="package://hunter_se_description/meshes/re_right_link.STL" /> -->
           <cylinder radius="0.137" length="0.045"/>
       </geometry>
     </collision>

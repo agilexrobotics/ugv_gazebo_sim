@@ -80,8 +80,9 @@ Reference:
           <left_joint>left_wheel</left_joint>
           <right_joint>right_wheel</right_joint>
 
-          <wheel_separation>2</wheel_separation>
-          <wheel_diameter>0.32918</wheel_diameter>
+          <!-- tracer_v1.xacro places left/right drive wheels at y = +-wheelbase/2 -->
+          <wheel_separation>${wheelbase}</wheel_separation>
+          <wheel_diameter>${2*wheel_radius}</wheel_diameter>
 
           <max_wheel_torque>1000</max_wheel_torque>
           <max_wheel_acceleration>1.0</max_wheel_acceleration>

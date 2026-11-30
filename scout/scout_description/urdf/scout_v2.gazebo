@@ -143,11 +143,12 @@ Reference:
 
 
 
-          <wheel_separation>0.451</wheel_separation>
-          <wheel_separation>0.451</wheel_separation>
+          <!-- derived from scout_v2.xacro geometry: track / 2*wheel_radius -->
+          <wheel_separation>${track}</wheel_separation>
+          <wheel_separation>${track}</wheel_separation>
 
-          <wheel_diameter>0.08</wheel_diameter>
-          <wheel_diameter>0.08</wheel_diameter>
+          <wheel_diameter>${2*wheel_radius}</wheel_diameter>
+          <wheel_diameter>${2*wheel_radius}</wheel_diameter>
 
 
           <max_wheel_torque>1000</max_wheel_torque>

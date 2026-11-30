@@ -1,14 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <robot name="umr"  xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- Parameters follow ranger_mini_v3/urdf/ranger_mini_v3.xacro -->
+  <xacro:property name="body_length"   value="0.720"/>
+  <xacro:property name="body_width"    value="0.500"/>
+  <xacro:property name="body_height"   value="0.345"/>
+  <xacro:property name="wheelbase"     value="0.494"/>
+  <xacro:property name="track"         value="0.386"/>
+  <xacro:property name="total_mass"    value="78.0"/>
+  <xacro:property name="wheel_mass"    value="4.0"/>
+  <xacro:property name="wheel_radius"  value="0.100"/>
+  <xacro:property name="wheel_width"   value="0.08"/>
+  <xacro:property name="steer_mass"    value="1.0"/>
+  <xacro:property name="module_z"      value="-0.10"/>
+  <xacro:property name="wheel_drop"    value="0.12"/>
+  <xacro:property name="module_x"      value="${wheelbase/2}"/>
+  <xacro:property name="module_y"      value="${track/2}"/>
+  <xacro:property name="base_height"   value="${wheel_radius + wheel_drop - module_z}"/>
+  <xacro:property name="base_mass"     value="${total_mass - 4*wheel_mass - 4*steer_mass}"/>
+  <xacro:property name="box_bottom_z"  value="-0.20"/>
+  <xacro:property name="box_top_z"     value="${body_height - base_height}"/>
+
+  <xacro:macro name="box_inertia" params="m x y z">
+    <inertia ixx="${m*(y*y + z*z)/12}" ixy="0" ixz="0"
+             iyy="${m*(x*x + z*z)/12}" iyz="0"
+             izz="${m*(x*x + y*y)/12}"/>
+  </xacro:macro>
+
+  <!-- Solid cylinder with its axis along the link's y -->
+  <xacro:macro name="wheel_inertia" params="m r h">
+    <inertia ixx="${m*(3*r*r + h*h)/12}" ixy="0" ixz="0"
+             iyy="${m*r*r/2}" iyz="0"
+             izz="${m*(3*r*r + h*h)/12}"/>
+  </xacro:macro>
+
+  <xacro:macro name="steer_inertial">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="${steer_mass}"/>
+      <xacro:box_inertia m="${steer_mass}" x="0.1" y="0.1" z="0.1"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="wheel_inertial">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="${wheel_mass}" />
+      <xacro:wheel_inertia m="${wheel_mass}" r="${wheel_radius}" h="${wheel_width}"/>
+    </inertial>
+  </xacro:macro>
+
   <link
     name="base_link">
     <inertial>
       <origin
-        xyz="-0.0242698272228022 -0.0030308024613212 0.0544267444673498"
+        xyz="0 0 0"
         rpy="0 0 0" />
       <mass
-        value="10" />
-      <inertia ixx="0.1354" ixy="0.0" ixz="0.0" iyy="0.2417" iyz="0.0" izz="0.3085"/>
+        value="${base_mass}" />
+      <xacro:box_inertia m="${base_mass}" x="${body_length}" y="${body_width}" z="${body_height}"/>
     </inertial>
     <visual>
       <origin
@@ -25,28 +74,15 @@
       </material>
     </visual>
         <collision>
-            <origin xyz="0 0 -0.1" rpy="0 0 0" />
+            <origin xyz="0 0 ${(box_top_z + box_bottom_z)/2}" rpy="0 0 0" />
             <geometry>
-                <box size="0.5 0.35 0.2"/>
+                <box size="${body_length} ${body_width} ${box_top_z - box_bottom_z}"/>
             </geometry>
         </collision>
    </link>
    <link
     name="fr_steering_wheel_link">
-    <inertial>
-      <origin
-        xyz="1.8493E-05 1.2713E-06 0.043679"
-        rpy="0 0 0" />
-      <mass
-        value="1" />
-      <inertia
-        ixx="0.0063625"
-        ixy="-1.0581E-07"
-        ixz="-4.0831E-07"
-        iyy="0.006363"
-        iyz="-3.4944E-08"
-        izz="0.010465" />
-    </inertial>
+    <xacro:steer_inertial/>
     <visual>
       <origin
         xyz="0 0 0"
@@ -75,25 +111,21 @@
     name="fr_steering_joint"
     type="revolute">     
     <origin
-      xyz="0.25 -0.19 -0.1"
+      xyz="${module_x} ${-module_y} ${module_z}"
       rpy="0 0 0" />
     <parent
       link="base_link" />
     <child
       link="fr_steering_wheel_link" />
     <axis
-      xyz="0 0 -1" />
+      xyz="0 0 1" />
     <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
 
   </joint>
 
 
   <link name="fr_wheel_link">
-      <inertial>
-          <mass value="8" />
-          <origin xyz="0 0 0" />
-          <inertia ixx="0.02047" ixy="0.0" ixz="0.0" iyy="0.02047" iyz="0.0" izz="0.0324"/>            
-          </inertial>
+      <xacro:wheel_inertial/>
       <visual>
           <origin xyz="0 0 0" rpy="3.14 0 0" />
           <geometry>
@@ -101,9 +133,9 @@
           </geometry>
       </visual>
       <collision>
-          <origin xyz="0 0 -0.005" rpy="1.57 0 0" />
+          <origin xyz="0 0 0" rpy="1.57 0 0" />
           <geometry>
-              <cylinder length="0.08" radius="0.09" />
+              <cylinder length="${wheel_width}" radius="${wheel_radius}" />
           </geometry>
                 <contact>
                     <ode>
@@ -123,20 +155,7 @@
 
   <link
     name="fl_steering_wheel_link">
-    <inertial>
-      <origin
-        xyz="-0.0017956 -9.6304E-08 0.043642"
-        rpy="0 0 0" />
-      <mass
-        value="1" />
-      <inertia
-        ixx="0.0063695"
-        ixy="-2.1067E-08"
-        ixz="-0.00016867"
-        iyy="0.006363"
-        iyz="-1.0301E-08"
-        izz="0.010458" />
-    </inertial>
+    <xacro:steer_inertial/>
     <visual>
       <origin
         xyz="0 0 0"
@@ -165,24 +184,20 @@
     name="fl_steering_joint"
     type="revolute">
     <origin
-      xyz="0.25 0.19 -0.1"     
+      xyz="${module_x} ${module_y} ${module_z}"
       rpy="0 0 0" />
     <parent
       link="base_link" />
     <child
       link="fl_steering_wheel_link" />
     <axis
-      xyz="0 0 -1" />
+      xyz="0 0 1" />
         <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
 
   </joint>
 
         <link name="fl_wheel_link">
-            <inertial>
-                <mass value="8" />
-                <origin xyz="0 0 0" />
-                <inertia ixx="0.02047" ixy="0.0" ixz="0.0" iyy="0.02047" iyz="0.0" izz="0.0324"/>            
-            </inertial>
+            <xacro:wheel_inertial/>
             <visual>
                 <origin xyz="0 0 0" rpy="0 0 0" />
                 <geometry>
@@ -190,9 +205,9 @@
                 </geometry>
             </visual>
             <collision>
-                <origin xyz="0 0 -0.005" rpy="1.57 0 0" />
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
                 <geometry>
-                    <cylinder length="0.08" radius="0.09" />
+                    <cylinder length="${wheel_width}" radius="${wheel_radius}" />
                 </geometry>
                      <contact>
                          <ode>
@@ -211,20 +226,7 @@
 
  <link
     name="rl_steering_wheel_link">
-    <inertial>
-      <origin
-        xyz="-0.00017093 6.1255E-08 0.043678"
-        rpy="0 0 0" />
-      <mass
-        value="1" />
-      <inertia
-        ixx="0.0063627"
-        ixy="-2.1069E-08"
-        ixz="-1.587E-05"
-        iyy="0.006363"
-        iyz="9.3201E-09"
-        izz="0.010465" />
-    </inertial>
+    <xacro:steer_inertial/>
     <visual>
       <origin
         xyz="0 0 0"
@@ -254,23 +256,19 @@
     name="rl_steering_joint"
     type="revolute">
     <origin
-      xyz="-0.25 0.19 -0.1"
+      xyz="${-module_x} ${module_y} ${module_z}"
       rpy="0 0 0" />
     <parent
       link="base_link" />
     <child
       link="rl_steering_wheel_link" />
     <axis
-      xyz="0 0 -1" />
+      xyz="0 0 1" />
         <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
   </joint>
 
         <link name="rl_wheel_link">
-            <inertial>
-                <mass value="8" />
-                <origin xyz="0 0 0" />
-                <inertia ixx="0.02047" ixy="0.0" ixz="0.0" iyy="0.02047" iyz="0.0" izz="0.0324"/>            
-            </inertial>
+            <xacro:wheel_inertial/>
             <visual>
                 <origin xyz="0 0 0" rpy="0 0 0" />
                 <geometry>
@@ -278,9 +276,9 @@
                 </geometry>
             </visual>
             <collision>
-                <origin xyz="0.00 0.00 -0.005" rpy="1.57 0 0" />
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
                 <geometry>
-                    <cylinder length="0.08" radius="0.09" />
+                    <cylinder length="${wheel_width}" radius="${wheel_radius}" />
                 </geometry>
                      <contact>
                          <ode>
@@ -298,11 +296,7 @@
         </joint>
 
    <link name="rr_steering_wheel_link">
-        <inertial>
-            <origin xyz="0.0 0.0 0.0"/>
-            <mass value="1"/>
-            <inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01"/>
-        </inertial>
+        <xacro:steer_inertial/>
         <visual>
           <origin
             xyz="0 0 0"
@@ -319,19 +313,15 @@
         </collision>
     </link>
     <joint name="rr_steering_joint" type="revolute">
-        <origin xyz="-0.23 -0.206 -0.1" rpy="0 0 0" />
+        <origin xyz="${-module_x} ${-module_y} ${module_z}" rpy="0 0 0" />
         <parent link="base_link"/>
         <child link="rr_steering_wheel_link"/>
-        <axis xyz="0 0 -1" rpy="0 0 0" />
+        <axis xyz="0 0 1" rpy="0 0 0" />
         <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
     </joint>
 
        <link name="rr_wheel_link">
-            <inertial>
-                <mass value="8" />
-                <origin xyz="0 0 0" />
-                <inertia ixx="0.02047" ixy="0.0" ixz="0.0" iyy="0.02047" iyz="0.0" izz="0.0324"/>            
-            </inertial>
+            <xacro:wheel_inertial/>
             <visual>
                 <origin xyz="0.0 0.0 0.0" rpy="3.14 0 0" />
                 <geometry>
@@ -339,9 +329,9 @@
                 </geometry>
             </visual>
             <collision>
-                <origin xyz="0.0 0.0 -0.005" rpy="1.57 0 0" />
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
                 <geometry>
-                    <cylinder length="0.08" radius="0.09" />
+                    <cylinder length="${wheel_width}" radius="${wheel_radius}" />
                 </geometry>
                      <contact>
                          <ode>

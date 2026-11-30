@@ -95,10 +95,10 @@
     <child
       link="front_steer_left_link" />
     <axis
-      xyz="0 0 1" />
+      xyz="0 1 0" />
     <limit
-      lower="0"
-      upper="0"
+      lower="-0.69"
+      upper="0.69"
       effort="100"
       velocity="1" />
   </joint>
@@ -206,10 +206,10 @@
     <child
       link="front_steer_right_link" />
     <axis
-      xyz="0 0 -1" />
+      xyz="0 1 0" />
     <limit
-      lower="0"
-      upper="0"
+      lower="-0.69"
+      upper="0.69"
       effort="100"
       velocity="1" />
   </joint>

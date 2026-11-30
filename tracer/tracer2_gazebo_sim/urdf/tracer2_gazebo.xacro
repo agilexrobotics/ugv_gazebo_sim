@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<robot name="tracer2" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:arg name="use_lidar" default="true" />
+  <xacro:arg name="use_imu" default="true" />
+
+  <!-- Chassis, drive wheels, castors, diff_drive and joint_state plugins -->
+  <xacro:include filename="$(find tracer2_description)/urdf/tracer2_description.urdf" />
+
+  <!-- Chassis roof is 0.016 m above base_link (169 mm overall height) -->
+  <xacro:property name="roof_z" value="0.016" />
+
+  <xacro:if value="$(arg use_lidar)">
+    <link name="laser_link">
+      <inertial>
+        <mass value="0.17" />
+        <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+      </inertial>
+      <visual>
+        <geometry>
+          <cylinder radius="0.035" length="0.04" />
+        </geometry>
+        <material name="lidar_black">
+          <color rgba="0.1 0.1 0.1 1" />
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="0.035" length="0.04" />
+        </geometry>
+      </collision>
+    </link>
+    <joint name="laser_joint" type="fixed">
+      <parent link="base_link" />
+      <child link="laser_link" />
+      <origin xyz="0.25 0 ${roof_z + 0.02}" rpy="0 0 0" />
+    </joint>
+
+    <gazebo reference="laser_link">
+      <material>Gazebo/Black</material>
+      <sensor name="laser" type="ray">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <visualize>false</visualize>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>720</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.12</min>
+            <max>12.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </ray>
+        <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
+          <ros>
+            <remapping>~/out:=scan</remapping>
+          </ros>
+          <output_type>sensor_msgs/LaserScan</output_type>
+          <frame_name>laser_link</frame_name>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:if>
+
+  <xacro:if value="$(arg use_imu)">
+    <link name="imu_link">
+      <inertial>
+        <mass value="0.01" />
+        <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001" />
+      </inertial>
+    </link>
+    <joint name="imu_joint" type="fixed">
+      <parent link="base_link" />
+      <child link="imu_link" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </joint>
+
+    <gazebo reference="imu_link">
+      <sensor name="imu" type="imu">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <plugin name="imu_controller" filename="libgazebo_ros_imu_sensor.so">
+          <ros>
+            <remapping>~/out:=imu</remapping>
+          </ros>
+          <initial_orientation_as_reference>false</initial_orientation_as_reference>
+          <frame_name>imu_link</frame_name>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:if>
+
+</robot>

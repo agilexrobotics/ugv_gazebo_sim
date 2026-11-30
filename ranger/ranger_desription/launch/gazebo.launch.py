@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
@@ -14,6 +15,8 @@ def generate_launch_description():
     robot_description = (
         package_share / 'urdf' / 'ranger_desription.urdf'
     ).read_text()
+    # spawn_entity.py (lxml) rejects str input that carries an encoding declaration
+    robot_description = re.sub(r'^\s*<\?xml[^>]*\?>', '', robot_description)
     gazebo_share = get_package_share_directory('gazebo_ros')
 
     gazebo = IncludeLaunchDescription(
@@ -32,7 +35,7 @@ def generate_launch_description():
         DeclareLaunchArgument('entity_name', default_value='ranger_desription'),
         DeclareLaunchArgument('x', default_value='0.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
-        DeclareLaunchArgument('z', default_value='0.3'),
+        DeclareLaunchArgument('z', default_value='0.42'),
         DeclareLaunchArgument('yaw', default_value='0.0'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('paused', default_value='false'),

@@ -24,10 +24,11 @@
     <!-- Variables -->
     <xacro:property name="M_PI" value="3.14159"/>
 
-    <!-- Vehicle Geometries -->
-    <xacro:property name="base_x_size" value="0.6200000" />
-    <xacro:property name="base_y_size" value="0.585000" />
-    <xacro:property name="base_z_size" value="0.235000" />
+    <!-- Vehicle Geometries (spec 685 x 570 x 155 mm, total mass 30 kg) -->
+    <xacro:property name="base_x_size" value="0.685" />
+    <xacro:property name="base_y_size" value="0.570" />
+    <xacro:property name="base_z_size" value="0.155" />
+    <xacro:property name="total_mass" value="30.0" />
 
     <xacro:property name="wheelbase" value="0.34"/><!--0.33515-->
     <xacro:property name="track" value="0.37910" /><!--0.37810-->
@@ -44,8 +45,51 @@
     <xacro:property name="wheelbase" value="0.3181"/>
     <xacro:property name="wheel_vertical_offset" value="-0.160000047342231" />-->
 
-    <xacro:property name="wheel_length" value="0.8e-01" />
-    <xacro:property name="wheel_radius" value="1.600e-01" />
+    <!-- Drive wheel, measured from meshes/tracer_wheel.dae (121 mm OD, 84.4 mm wide) -->
+    <xacro:property name="wheel_length" value="0.0844" />
+    <xacro:property name="wheel_radius" value="0.0605" />
+
+    <!-- Estimated part masses (not in the spec) -->
+    <xacro:property name="wheel_mass" value="2.0" />          <!-- hub-motor drive wheel -->
+    <xacro:property name="castor_mount_mass" value="0.25" />  <!-- castor swivel bracket -->
+    <xacro:property name="castor_wheel_mass" value="0.25" />  <!-- castor wheel -->
+    <xacro:property name="base_mass"
+        value="${total_mass - 2*wheel_mass - 4*castor_mount_mass - 4*castor_wheel_mass}" />
+
+    <!-- Castor parts, measured from meshes/castor_joint.dae and castor.dae -->
+    <xacro:property name="castor_mount_x" value="0.0975" />
+    <xacro:property name="castor_mount_y" value="0.0848" />
+    <xacro:property name="castor_mount_z" value="0.084" />
+    <xacro:property name="castor_mount_com" value="0.0086 0.0327 -0.001" /> <!-- mesh bbox centre -->
+    <xacro:property name="castor_wheel_radius" value="0.0375" />
+    <xacro:property name="castor_wheel_length" value="0.053" />
+
+    <!-- Chassis box. Ground is wheel_vertical_offset - wheel_radius below base_link;
+         box from the chassis mesh bottom (z -0.1082) up to the 155 mm roof. -->
+    <xacro:property name="ground_z" value="${wheel_vertical_offset - wheel_radius}" />
+    <xacro:property name="base_bottom_z" value="-0.1082" />
+    <xacro:property name="base_top_z" value="${ground_z + base_z_size}" />
+    <xacro:property name="base_box_h" value="${base_top_z - base_bottom_z}" />
+    <xacro:property name="base_box_cz" value="${(base_top_z + base_bottom_z)/2}" />
+
+    <!-- Inertia macros (solid box / solid cylinder) -->
+    <xacro:macro name="box_inertia" params="m x y z">
+        <inertia ixx="${m*(y*y + z*z)/12}" ixy="0" ixz="0"
+                 iyy="${m*(x*x + z*z)/12}" iyz="0"
+                 izz="${m*(x*x + y*y)/12}" />
+    </xacro:macro>
+    <!-- cylinder spinning about its link y axis -->
+    <xacro:macro name="cylinder_inertia_y" params="m r h">
+        <inertia ixx="${m*(3*r*r + h*h)/12}" ixy="0" ixz="0"
+                 iyy="${m*r*r/2}" iyz="0"
+                 izz="${m*(3*r*r + h*h)/12}" />
+    </xacro:macro>
+    <!-- cylinder spinning about its link z axis -->
+    <xacro:macro name="cylinder_inertia_z" params="m r h">
+        <inertia ixx="${m*(3*r*r + h*h)/12}" ixy="0" ixz="0"
+                 iyy="${m*(3*r*r + h*h)/12}" iyz="0"
+                 izz="${m*r*r/2}" />
+    </xacro:macro>
 
     <!-- Base link -->
     <link name="base_link">
@@ -53,7 +97,7 @@
             <origin xyz="0 0 0" rpy="1.57 0 0"/>
             <!--<origin xyz="0 0 0" rpy="0 0 0"/>-->
             <geometry>
-                <mesh filename="file://$(find tracer_description)/meshes/tracer_base_link_no_wheel.dae" />
+                <mesh filename="package://tracer_description/meshes/tracer_base_link_no_wheel.dae" />
                  <!--<box size="${base_x_size} ${base_y_size} ${base_z_size}"/>-->
             </geometry>
         </visual>
@@ -61,11 +105,9 @@
           <!--origin
             xyz="-0.0145261552504705 0.0231316650320557 0.00586280190939592"
             rpy="0 0 0" /-->
-            <origin xyz="0 0 0" rpy="1.57 0 0"/>
+            <origin xyz="0 0 ${base_box_cz}" rpy="0 0 0"/>
           <geometry>
-            <mesh
-              filename="file://$(find tracer_description)/meshes/tracer_base_link_no_wheel.dae" />
-              <!--<box size="${base_x_size} ${base_y_size} ${base_z_size}"/>-->
+              <box size="${base_x_size} ${base_y_size} ${base_box_h}"/>
           </geometry>
         </collision>
     </link>
@@ -78,22 +120,11 @@
 
     <link name="inertial_link">
         <inertial>
-            <!--mass value="44.3898489950015" /-->
-            <mass value="132.3898489950015" />
-            <!-- <mass value="50" /> -->
-            <!-- <origin xyz="-0.00065 -0.085 0.062" />
-            <inertia ixx="0.6022" ixy="-0.02364" ixz="-0.1197" iyy="1.7386" iyz="-0.001544" izz="2.0296" /> -->
-            <origin xyz="0.015 0.0231316650320557 0" />
-            <!--<origin
-              xyz="-0.0145261552504705 0.0231316650320557 0.00586280190939592"
-              rpy="0 0 0" />-->
-            <inertia ixx="0.185196122711036"
-            ixy="4.30144213829512E-08"
-            ixz="5.81037523686401E-08"
-            iyy="0.364893736238929"
-            iyz="-0.000386720198091934"
-            izz="0.223868521722778" />
-            <!--<inertia ixx="2.288641" ixy="0" ixz="0" iyy="5.103976" iyz="0" izz="3.431465" />-->
+            <!-- Recomputed - solid box of the chassis, mass = total minus wheels and castors.
+                 The old CAD tensor was in the Y-up mesh frame (iyy/izz swapped) and ~20x too small. -->
+            <mass value="${base_mass}" />
+            <origin xyz="0 0 ${base_box_cz}" />
+            <xacro:box_inertia m="${base_mass}" x="${base_x_size}" y="${base_y_size}" z="${base_box_h}" />
         </inertial>
     </link>
 

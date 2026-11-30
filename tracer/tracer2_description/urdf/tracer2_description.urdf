@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<!-- Tracer 2.0 spec - 702 x 585 x 169 mm, track 514.7 mm, total mass 55 kg,
+     drive wheel 125 x 38 mm, 0.57 kg each.
+     base_link  solid box 0.702 x 0.585 x 0.1410 (mesh bottom z -0.125 up to the 169 mm roof),
+                mass = 55 - 2 x 0.57 (wheels) - 1.1456 (castors, CAD) = 52.7144 kg
+     wheels     solid cylinder r 0.0625 h 0.038, spin axis = link z
+     castors    CAD mass and inertia kept
+     Visual meshes are the original CAD (wheels moved out 3.65 mm to the 514.7 mm track).
+-->
+<!-- ROS 2 Humble / Gazebo classic adaptation
+     - base_footprint added as root (on the ground, 0.153 below base_link) so KDL does not
+       warn about a root link with inertia; replaces the ROS1 static_transform_publisher
+     - left_joint axis flipped so +velocity drives both wheels forward
+     - left_rear_link had zero mass/inertia, copied from left_front_link (identical part)
+     - wheel and castor collisions simplified (cylinder / sphere at the contact point),
+       castors are fixed in the CAD, so they get zero friction in Gazebo
+       and sit 1 mm above the ground so the drive wheels carry the load (traction)
+     - gazebo_ros_diff_drive and gazebo_ros_joint_state_publisher plugins added at the end -->
+<robot
+  name="tracer2_description">
+  <link
+    name="base_footprint" />
+  <joint
+    name="base_footprint_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0.153"
+      rpy="0 0 0" />
+    <parent
+      link="base_footprint" />
+    <child
+      link="base_link" />
+  </joint>
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.0107 0 -0.0545"
+        rpy="0 0 0" />
+      <mass
+        value="52.7144" />
+      <inertia
+        ixx="1.59068"
+        ixy="0"
+        ixz="0"
+        iyy="2.25216"
+        iyz="0"
+        izz="3.66817" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tracer2_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="-0.0107 0 -0.0545"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.702 0.585 0.141" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="right_link">
+    <inertial>
+      <origin
+        xyz="0 0 -0.005"
+        rpy="0 0 0" />
+      <mass
+        value="0.57" />
+      <inertia
+        ixx="0.000625231"
+        ixy="0"
+        ixz="0"
+        iyy="0.000625231"
+        iyz="0"
+        izz="0.00111328" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tracer2_description/meshes/right_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 -0.005"
+        rpy="0 0 0" />
+      <geometry>
+        <cylinder
+          radius="0.0625"
+          length="0.038" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_joint"
+    type="continuous">
+    <origin
+      xyz="-0.018818 -0.25735 -0.0905"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="left_Link">
+    <inertial>
+      <origin
+        xyz="0 0 -0.005"
+        rpy="0 0 0" />
+      <mass
+        value="0.57" />
+      <inertia
+        ixx="0.000625231"
+        ixy="0"
+        ixz="0"
+        iyy="0.000625231"
+        iyz="0"
+        izz="0.00111328" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tracer2_description/meshes/left_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 -0.005"
+        rpy="0 0 0" />
+      <geometry>
+        <cylinder
+          radius="0.0625"
+          length="0.038" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_joint"
+    type="continuous">
+    <origin
+      xyz="-0.018818 0.25735 -0.0905"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_Link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="right_front_link">
+    <inertial>
+      <origin
+        xyz="-0.013166 2.7397E-05 0.04181"
+        rpy="0 0 0" />
+      <mass
+        value="0.2864" />
+      <inertia
+        ixx="0.00029479"
+        ixy="5.5901E-08"
+        ixz="5.9543E-05"
+        iyy="0.00032696"
+        iyz="-1.5316E-07"
+        izz="0.00020885" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tracer2_description/meshes/right_front_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="-0.0201 0 0.0739"
+        rpy="0 0 0" />
+      <geometry>
+        <sphere
+          radius="0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_front_joint"
+    type="fixed">
+    <origin
+      xyz="0.23918 -0.1977 -0.058"
+      rpy="3.1416 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_front_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="right_rear_link">
+    <inertial>
+      <origin
+        xyz="-0.013166 2.7397E-05 0.04181"
+        rpy="0 0 0" />
+      <mass
+        value="0.2864" />
+      <inertia
+        ixx="0.00029479"
+        ixy="5.5901E-08"
+        ixz="5.9543E-05"
+        iyy="0.00032696"
+        iyz="-1.5316E-07"
+        izz="0.00020885" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tracer2_description/meshes/right_rear_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="-0.0201 0 0.0739"
+        rpy="0 0 0" />
+      <geometry>
+        <sphere
+          radius="0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_rear_joint"
+    type="fixed">
+    <origin
+      xyz="-0.27082 -0.183 -0.058"
+      rpy="3.1416 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_rear_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="left_front_link">
+    <inertial>
+      <origin
+        xyz="-0.013166 -2.7397E-05 -0.04181"
+        rpy="0 0 0" />
+      <mass
+        value="0.2864" />
+      <inertia
+        ixx="0.00029479"
+        ixy="-5.5901E-08"
+        ixz="-5.9543E-05"
+        iyy="0.00032696"
+        iyz="-1.5316E-07"
+        izz="0.00020885" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tracer2_description/meshes/left_front_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="-0.0201 0 -0.0739"
+        rpy="0 0 0" />
+      <geometry>
+        <sphere
+          radius="0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_front_joint"
+    type="fixed">
+    <origin
+      xyz="0.23918 0.1977 -0.058"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_front_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="left_rear_link">
+    <inertial>
+      <origin
+        xyz="-0.013166 -2.7397E-05 -0.04181"
+        rpy="0 0 0" />
+      <mass
+        value="0.2864" />
+      <inertia
+        ixx="0.00029479"
+        ixy="-5.5901E-08"
+        ixz="-5.9543E-05"
+        iyy="0.00032696"
+        iyz="-1.5316E-07"
+        izz="0.00020885" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tracer2_description/meshes/left_rear_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="-0.0201 0 -0.0739"
+        rpy="0 0 0" />
+      <geometry>
+        <sphere
+          radius="0.02" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_rear_joint"
+    type="fixed">
+    <origin
+      xyz="-0.27077 0.18305 -0.058"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_rear_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <!-- ===================== Gazebo ===================== -->
+  <gazebo
+    reference="right_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+  <gazebo
+    reference="left_Link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+  <gazebo
+    reference="right_front_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+  <gazebo
+    reference="right_rear_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+  <gazebo
+    reference="left_front_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+  <gazebo
+    reference="left_rear_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+  <gazebo>
+    <plugin
+      name="diff_drive"
+      filename="libgazebo_ros_diff_drive.so">
+      <ros>
+        <remapping>cmd_vel:=cmd_vel</remapping>
+        <remapping>odom:=odom</remapping>
+      </ros>
+      <update_rate>50</update_rate>
+      <left_joint>left_joint</left_joint>
+      <right_joint>right_joint</right_joint>
+      <!-- track 514.7 mm, wheel 125 mm -->
+      <wheel_separation>0.5147</wheel_separation>
+      <wheel_diameter>0.125</wheel_diameter>
+      <max_wheel_torque>40</max_wheel_torque>
+      <max_wheel_acceleration>2.0</max_wheel_acceleration>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>false</publish_wheel_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin
+      name="joint_state_publisher"
+      filename="libgazebo_ros_joint_state_publisher.so">
+      <update_rate>50</update_rate>
+      <joint_name>left_joint</joint_name>
+      <joint_name>right_joint</joint_name>
+    </plugin>
+  </gazebo>
+</robot>
