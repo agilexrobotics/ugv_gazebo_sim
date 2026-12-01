@@ -4,21 +4,14 @@
      For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
 <robot  name="bunker_description" xmlns:xacro="http://www.ros.org/wiki/xacro">
  
-  <link
-    name="base_link">
+  <link name="base_link">
      <inertial>
       <origin
         xyz="0.0212410555532523 0.00475458359568469 -0.127580557949736"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
-      <inertia
-        ixx="0.607716166684979"
-        ixy="1.92178193996147E-05"
-        ixz="-0.036532069356182"
-        iyy="1.70041426855404"
-        iyz="2.16963122007266E-05"
-        izz="1.84232351935185" />
+      <!-- Bunker spec - 1023x778x400 mm, 150 kg total. base = 150 - 6.487 (wheels), box inertia -->
+      <mass value="143.513"/>
+      <inertia ixx="9.152" ixy="0" ixz="0" iyy="14.429" iyz="0" izz="19.755"/>
     </inertial>
     <visual>
       <origin
@@ -35,23 +28,18 @@
       </material>
     </visual>
     <collision>
-      <origin
-        xyz="0.53 -0.392 -0.358"
-        rpy="1.57 0 3.14" />
+      <origin xyz="0.018 0.001 -0.160" rpy="0 0 0"/>
       <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/BUNKER.STL" scale="0.001 0.001 0.001" />
+        <box size="1.023 0.778 0.40"/>
       </geometry>
     </collision>
   </link>
-  <link
-    name="wheel1_Link">
+  <link name="wheel1_Link">
     <inertial>
       <origin
         xyz="0 -1.38777878078145E-17 -0.0719999999999999"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.392034219968119"/>
       <inertia
         ixx="0.000378440530116381"
         ixy="5.60822736805661E-21"
@@ -74,19 +62,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel1_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel1_joint"
-    type="revolute">
+  <joint name="wheel1_joint" type="continuous">
     <origin
       xyz="0.44403 0.3495 -0.12853"
       rpy="1.5708 0 -3.1416" />
@@ -95,21 +72,13 @@
     <child
       link="wheel1_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel1.1_Link">
+      xyz="0 0 1" />  </joint>
+  <link name="wheel1.1_Link">
     <inertial>
       <origin
         xyz="-1.74279013442913E-08 5.87093572021469E-08 -0.0720000000000001"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.190328287901002"/>
       <inertia
         ixx="6.58750963981394E-05"
         ixy="-1.46558944641469E-09"
@@ -132,19 +101,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel1.1_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel1.1_jont"
-    type="revolute">
+  <joint name="wheel1.1_jont" type="continuous">
     <origin
       xyz="0.37551 0.3495 -0.22305"
       rpy="1.5708 0 -3.1416" />
@@ -153,21 +111,13 @@
     <child
       link="wheel1.1_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel1.2_Link">
+      xyz="0 0 1" />  </joint>
+  <link name="wheel1.2_Link">
     <inertial>
       <origin
         xyz="1.66533453693773E-16 4.16333634234434E-17 -0.0720000000000002"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.271192811687251"/>
       <inertia
         ixx="0.000179574259018481"
         ixy="1.15789498120549E-20"
@@ -190,19 +140,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel1.2_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel1.2_joint"
-    type="revolute">
+  <joint name="wheel1.2_joint" type="continuous">
     <origin
       xyz="0.29039 0.3495 -0.28104"
       rpy="1.5708 0 -3.1416" />
@@ -211,21 +150,13 @@
     <child
       link="wheel1.2_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel1.3_Link">
+      xyz="0 0 1" />  </joint>
+  <link name="wheel1.3_Link">
     <inertial>
       <origin
         xyz="3.44025652177504E-05 -2.66346274915008E-05 -0.0701504149473696"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.245835028330933"/>
       <inertia
         ixx="0.000105254202004996"
         ixy="1.32328029886322E-08"
@@ -248,19 +179,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel1.3_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel1.3_joint"
-    type="revolute">
+  <joint name="wheel1.3_joint" type="continuous">
     <origin
       xyz="0.29603 0.3495 -0.087"
       rpy="1.5708 0 -3.1416" />
@@ -269,21 +189,13 @@
     <child
       link="wheel1.3_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel2_Link">
+      xyz="0 0 -1" />  </joint>
+  <link name="wheel2_Link">
     <inertial>
       <origin
         xyz="-1.66533453693773E-16 0 0.072"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.392034219968119"/>
       <inertia
         ixx="0.000378440530116381"
         ixy="3.37302217863781E-21"
@@ -306,19 +218,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel2_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel2_joint"
-    type="revolute">
+  <joint name="wheel2_joint" type="continuous">
     <origin
       xyz="0.44403 -0.3495 -0.12853"
       rpy="1.5708 0 -3.1416" />
@@ -327,21 +228,13 @@
     <child
       link="wheel2_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel2.1_Link">
+      xyz="0 0 -1" />  </joint>
+  <link name="wheel2.1_Link">
     <inertial>
       <origin
         xyz="-1.74279017328693E-08 5.87093572160247E-08 0.0720000000000002"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.190328287901002"/>
       <inertia
         ixx="6.58750963981394E-05"
         ixy="-1.46558944642761E-09"
@@ -364,19 +257,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel2.1_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel2.1_joint"
-    type="revolute">
+  <joint name="wheel2.1_joint" type="continuous">
     <origin
       xyz="0.37551 -0.3495 -0.22305"
       rpy="1.5708 0 -3.1416" />
@@ -385,21 +267,13 @@
     <child
       link="wheel2.1_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel2.2_Link">
+      xyz="0 0 -1" />  </joint>
+  <link name="wheel2.2_Link">
     <inertial>
       <origin
         xyz="-1.38777878078145E-16 -4.85722573273506E-17 0.0720000000000003"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.27119281168725"/>
       <inertia
         ixx="0.00017957425901848"
         ixy="6.28960386226657E-21"
@@ -422,19 +296,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel2.2_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel2.2_joint"
-    type="revolute">
+  <joint name="wheel2.2_joint" type="continuous">
     <origin
       xyz="0.29039 -0.3495 -0.28104"
       rpy="1.5708 0 -3.1416" />
@@ -443,21 +306,13 @@
     <child
       link="wheel2.2_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel2.3_Link">
+      xyz="0 0 -1" />  </joint>
+  <link name="wheel2.3_Link">
     <inertial>
       <origin
         xyz="3.51083051564616E-05 -2.7181014665284E-05 0.0709276770204769"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.240893303086836"/>
       <inertia
         ixx="0.000105035118852508"
         ixy="1.32328029886296E-08"
@@ -480,19 +335,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel2.3_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel2.3_joint"
-    type="revolute">
+  <joint name="wheel2.3_joint" type="continuous">
     <origin
       xyz="0.29603 -0.3495 -0.087"
       rpy="1.5708 0 -3.1416" />
@@ -501,21 +345,13 @@
     <child
       link="wheel2.3_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel3_Link">
+      xyz="0 0 1" />  </joint>
+  <link name="wheel3_Link">
     <inertial>
       <origin
         xyz="-1.5143569731535E-10 7.07767178198537E-16 -0.0246054820762604"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="1.35828296445862"/>
       <inertia
         ixx="0.00232456013775523"
         ixy="-1.61343020248111E-09"
@@ -538,19 +374,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel3_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel3_joint"
-    type="revolute">
+  <joint name="wheel3_joint" type="continuous">
     <origin
       xyz="-0.38871 0.295 -0.19381"
       rpy="1.5708 0 -3.1416" />
@@ -559,21 +384,13 @@
     <child
       link="wheel3_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel3.1_Link">
+      xyz="0 0 -1" />  </joint>
+  <link name="wheel3.1_Link">
     <inertial>
       <origin
         xyz="5.55111512312578E-17 5.55111512312578E-17 -0.0720000000000002"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.271192811687251"/>
       <inertia
         ixx="0.000179574259018481"
         ixy="-1.73824343982442E-20"
@@ -596,19 +413,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel3.1_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel3.1_joint"
-    type="revolute">
+  <joint name="wheel3.1_joint" type="continuous">
     <origin
       xyz="-0.23111 0.3495 -0.27671"
       rpy="1.5708 0 -3.1416" />
@@ -617,21 +423,13 @@
     <child
       link="wheel3.1_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel3.2_Link">
+      xyz="0 0 1" />  </joint>
+  <link name="wheel3.2_Link">
     <inertial>
       <origin
         xyz="7.58128369110489E-17 7.63278329429795E-17 -0.0720000000000003"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.27119281168725"/>
       <inertia
         ixx="0.00017957425901848"
         ixy="9.82929052458426E-22"
@@ -654,19 +452,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel3.2_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel3.2_joint"
-    type="revolute">
+  <joint name="wheel3.2_joint" type="continuous">
     <origin
       xyz="0.043885 0.3495 -0.27671"
       rpy="1.5708 0 -3.1416" />
@@ -675,21 +462,13 @@
     <child
       link="wheel3.2_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel3.3_Link">
+      xyz="0 0 1" />  </joint>
+  <link name="wheel3.3_Link">
     <inertial>
       <origin
         xyz="1.37732703020532E-08 -5.29206664124648E-05 -0.0701501700151683"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.245836054976119"/>
       <inertia
         ixx="0.000105264944409738"
         ixy="7.98231761628902E-12"
@@ -712,19 +491,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel3.3_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel3.3_joint"
-    type="revolute">
+  <joint name="wheel3.3_joint" type="continuous">
     <origin
       xyz="-0.28597 0.3495 -0.087"
       rpy="1.5708 0 -3.1416" />
@@ -733,21 +501,13 @@
     <child
       link="wheel3.3_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel4_Link">
+      xyz="0 0 -1" />  </joint>
+  <link name="wheel4_Link">
     <inertial>
       <origin
         xyz="5.55111512312578E-17 1.51436273243544E-10 0.0245928853369881"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="1.35828296445862"/>
       <inertia
         ixx="0.00232456564213727"
         ixy="-1.6134302023684E-09"
@@ -770,19 +530,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel4_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel4_joint"
-    type="revolute">
+  <joint name="wheel4_joint" type="continuous">
     <origin
       xyz="-0.38871 -0.295 -0.19381"
       rpy="1.5708 0 -3.1416" />
@@ -791,21 +540,13 @@
     <child
       link="wheel4_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel4.1_Link">
+      xyz="0 0 1" />  </joint>
+  <link name="wheel4.1_Link">
     <inertial>
       <origin
         xyz="-1.11022302462516E-16 -5.55111512312578E-17 0.0720000000000002"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.271192811687251"/>
       <inertia
         ixx="0.000179574259018481"
         ixy="-7.93399024302093E-21"
@@ -828,19 +569,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel4.1_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel4.1_joint"
-    type="revolute">
+  <joint name="wheel4.1_joint" type="continuous">
     <origin
       xyz="-0.23111 -0.3495 -0.27671"
       rpy="1.5708 0 -3.1416" />
@@ -849,21 +579,13 @@
     <child
       link="wheel4.1_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel4.2_Link">
+      xyz="0 0 -1" />  </joint>
+  <link name="wheel4.2_Link">
     <inertial>
       <origin
         xyz="-7.64498056873841E-17 -4.85722573273506E-17 0.0720000000000004"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.27119281168725"/>
       <inertia
         ixx="0.00017957425901848"
         ixy="6.3005828905746E-22"
@@ -886,19 +608,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel4.2_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel4.2_joint"
-    type="revolute">
+  <joint name="wheel4.2_joint" type="continuous">
     <origin
       xyz="0.043885 -0.3495 -0.27671"
       rpy="1.5708 0 -3.1416" />
@@ -907,21 +618,13 @@
     <child
       link="wheel4.2_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
-  <link
-    name="wheel4.3_Link">
+      xyz="0 0 -1" />  </joint>
+  <link name="wheel4.3_Link">
     <inertial>
       <origin
         xyz="1.37732700244975E-08 -5.29206664124926E-05 0.0701152686893121"
         rpy="0 0 0" />
-      <mass
-        value="0.0001" />
+      <mass value="0.245836054976119"/>
       <inertia
         ixx="0.000105264944409738"
         ixy="7.98231761858719E-12"
@@ -944,19 +647,8 @@
           rgba="1 1 1 1" />
       </material>
     </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://bunker_description/meshes/wheel4.3_Link.STL" />
-      </geometry>
-    </collision>
   </link>
-  <joint
-    name="wheel4.3_joint"
-    type="revolute">
+  <joint name="wheel4.3_joint" type="continuous">
     <origin
       xyz="-0.28597 -0.3495 -0.087"
       rpy="1.5708 0 -3.1416" />
@@ -965,13 +657,7 @@
     <child
       link="wheel4.3_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 1" />  </joint>
 
   <!-- /////////////////////////////////   gazebo color   ////////////////////////////////////// -->
 

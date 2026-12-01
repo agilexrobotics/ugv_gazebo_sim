@@ -1,8 +1,8 @@
 <package format="2">
-  <name>bunker_mini</name>
+  <name>bunker_mini_description</name>
   <version>1.0.0</version>
   <description>
-    <p>URDF Description package for bunker_mini</p>
+    <p>URDF Description package for bunker_mini_description</p>
     <p>This package contains configuration data, 3D models and launch files
 for bunker_mini robot</p>
   </description>

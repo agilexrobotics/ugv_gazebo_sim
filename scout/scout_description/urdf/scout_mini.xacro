@@ -64,8 +64,7 @@
 
     <link name="inertial_link">
         <inertial>
-            <!--mass value="44.3898489950015" /-->
-            <mass value="132.3898489950015" />
+            <mass value="44.3898489950015" />
             <!-- <mass value="50" /> -->
             <!-- <origin xyz="-0.00065 -0.085 0.062" />
             <inertia ixx="0.6022" ixy="-0.02364" ixz="-0.1197" iyy="1.7386" iyz="-0.001544" izz="2.0296" /> -->
@@ -73,12 +72,10 @@
             <!--<origin
               xyz="-0.0145261552504705 0.0231316650320557 0.00586280190939592"
               rpy="0 0 0" />-->
-            <inertia ixx="0.185196122711036"
-            ixy="4.30144213829512E-08"
-            ixz="5.81037523686401E-08"
-            iyy="0.364893736238929"
-            iyz="-0.000386720198091934"
-            izz="0.223868521722778" />
+            <!-- solid box inertia from base size -->
+            <inertia ixx="${44.3898489950015*(base_y_size*base_y_size+base_z_size*base_z_size)/12}" ixy="0" ixz="0"
+                     iyy="${44.3898489950015*(base_x_size*base_x_size+base_z_size*base_z_size)/12}" iyz="0"
+                     izz="${44.3898489950015*(base_x_size*base_x_size+base_y_size*base_y_size)/12}" />
             <!--<inertia ixx="2.288641" ixy="0" ixz="0" iyy="5.103976" iyz="0" izz="3.431465" />-->
         </inertial>
     </link>
@@ -100,30 +97,18 @@
     <!-- Scout wheel macros -->
     <!-- wheel labeled from 0 to 3, conter-clockwise, starting from front right wheel -->
     <!-- motor 1 and 2 (left side) are mechanically installed in a reversed direction -->
-    <xacro:scout_mini_wheel_1 wheel_prefix="front_left" wheel_diameter="${wheel_diameter}" wheel_width="${wheel_width}">
-    <!--<origin
-            xyz="0 0 0"
-            rpy="0 0 0" />-->
-        <origin xyz="${wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="-1.57 0 0" />
-    </xacro:scout_mini_wheel_1>
-    <xacro:scout_mini_wheel_2 wheel_prefix="rear_left" wheel_diameter="${wheel_diameter}" wheel_width="${wheel_width}">
-    <!--<origin
-            xyz="0 0 0"
-            rpy="0 0 0" />-->
-        <origin xyz="${-wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="-1.57 0 0" />
-    </xacro:scout_mini_wheel_2>
-    <xacro:scout_mini_wheel_3 wheel_prefix="front_right" wheel_diameter="${wheel_diameter}" wheel_width="${wheel_width}">
-    <!--<origin
-            xyz="0 0 0"
-            rpy="0 0 0" />-->
-        <origin xyz="${wheelbase/2} ${-track/2} ${wheel_vertical_offset+0.001}" rpy="1.57 0 0" />
+    <xacro:scout_mini_wheel_3 wheel_prefix="front_left">
+        <origin xyz="${-wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 -1.57 0" />
     </xacro:scout_mini_wheel_3>
-    <xacro:scout_mini_wheel_4 wheel_prefix="rear_right" wheel_diameter="${wheel_diameter}" wheel_width="${wheel_width}">
-    <!--<origin
-           xyz="0 0 0"
-           rpy="0 0 0" />-->
-        <origin xyz="${-wheelbase/2} ${-track/2} ${wheel_vertical_offset+0.001}" rpy="1.57 0 0" />
+    <xacro:scout_mini_wheel_4 wheel_prefix="rear_left">
+        <origin xyz="${-wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="0 -1.57 0" />
     </xacro:scout_mini_wheel_4>
+    <xacro:scout_mini_wheel_2 wheel_prefix="front_right">
+        <origin xyz="${wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 1.57 0" />
+    </xacro:scout_mini_wheel_2>
+    <xacro:scout_mini_wheel_1 wheel_prefix="rear_right">
+        <origin xyz="${wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="0 1.57 0" />
+    </xacro:scout_mini_wheel_1>
     <!-- Additional definitions -->
     <xacro:include filename="$(arg urdf_extras)" />
 

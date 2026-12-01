@@ -5,7 +5,7 @@
 
 <robot name="hunter2" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <xacro:include filename="$(find hunter2_base)/urdf/inertials.xacro"/>
+  <xacro:include filename="$(find hunter2_description)/urdf/inertials.xacro"/>
   <!-- <xacro:include filename="$(find hunter2_gazebo)/xacro/hunter2.gazebo"/> -->
   <link
     name="base_link">
@@ -29,7 +29,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/base_link.STL" />
+          filename="package://hunter2_description/meshes/base_link.STL" />
       </geometry>
       <material
         name="">
@@ -43,7 +43,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/base_link.STL" />
+          filename="package://hunter2_description/meshes/base_link.STL" />
       </geometry>
     </collision>
   </link>
@@ -70,7 +70,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_1.STL" />
+          filename="package://hunter2_description/meshes/wheel_1.STL" />
       </geometry>
       <material
         name="">
@@ -84,7 +84,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_1.STL" />
+          filename="package://hunter2_description/meshes/wheel_1.STL" />
       </geometry>
     </collision>
   </link>
@@ -141,7 +141,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_2.STL" />
+          filename="package://hunter2_description/meshes/wheel_2.STL" />
       </geometry>
       <material
         name="">
@@ -155,7 +155,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_2.STL" />
+          filename="package://hunter2_description/meshes/wheel_2.STL" />
       </geometry>
     </collision>
   </link>
@@ -280,7 +280,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_3.STL" />
+          filename="package://hunter2_description/meshes/wheel_3.STL" />
       </geometry>
       <material
         name="">
@@ -294,7 +294,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_3.STL" />
+          filename="package://hunter2_description/meshes/wheel_3.STL" />
       </geometry>
     </collision>
   </link>
@@ -421,7 +421,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_4.STL" />
+          filename="package://hunter2_description/meshes/wheel_4.STL" />
       </geometry>
       <material
         name="">
@@ -435,7 +435,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_4.STL" />
+          filename="package://hunter2_description/meshes/wheel_4.STL" />
       </geometry>
     </collision>
   </link>

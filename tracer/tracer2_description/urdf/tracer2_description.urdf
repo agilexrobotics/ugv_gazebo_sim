@@ -8,17 +8,17 @@
     name="base_link">
     <inertial>
       <origin
-        xyz="-0.037979422359657 -0.00314478249004299 -0.0259198905321653"
+        xyz="-0.0107 0 -0.0545"
         rpy="0 0 0" />
       <mass
-        value="2.4239552885625" />
+        value="52.7144" />
       <inertia
-        ixx="0.0691541872284658"
-        ixy="0.000423483205221006"
-        ixz="-0.000201466160013829"
-        iyy="0.0588857794520233"
-        iyz="0.000250049528136794"
-        izz="0.125132015686105" />
+        ixx="1.59068"
+        ixy="0"
+        ixz="0"
+        iyy="2.25216"
+        iyz="0"
+        izz="3.66817" />
     </inertial>
     <visual>
       <origin
@@ -36,11 +36,11 @@
     </visual>
     <collision>
       <origin
-        xyz="0 0 0"
+        xyz="-0.0107 0 -0.0545"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://tracer2_description/meshes/base_link.STL" />
+        <box
+          size="0.702 0.585 0.141" />
       </geometry>
     </collision>
   </link>
@@ -48,17 +48,17 @@
     name="right_link">
     <inertial>
       <origin
-        xyz="4.7341E-15 1.5543E-15 -0.005"
+        xyz="0 0 -0.005"
         rpy="0 0 0" />
       <mass
-        value="0.14836" />
+        value="0.57" />
       <inertia
-        ixx="0.00013099"
-        ixy="3.4159E-20"
-        ixz="-4.7556E-20"
-        iyy="0.00013099"
-        iyz="1.0561E-21"
-        izz="0.00023781" />
+        ixx="0.000625231"
+        ixy="0"
+        ixz="0"
+        iyy="0.000625231"
+        iyz="0"
+        izz="0.00111328" />
     </inertial>
     <visual>
       <origin
@@ -76,11 +76,12 @@
     </visual>
     <collision>
       <origin
-        xyz="0 0 0"
+        xyz="0 0 -0.005"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://tracer2_description/meshes/right_link.STL" />
+        <cylinder
+          radius="0.0625"
+          length="0.038" />
       </geometry>
     </collision>
   </link>
@@ -88,7 +89,7 @@
     name="right_joint"
     type="continuous">
     <origin
-      xyz="-0.018818 -0.2537 -0.0905"
+      xyz="-0.018818 -0.25735 -0.0905"
       rpy="-1.5708 0 0" />
     <parent
       link="base_link" />
@@ -101,17 +102,17 @@
     name="left_Link">
     <inertial>
       <origin
-        xyz="-8.2507E-18 0 -0.005"
+        xyz="0 0 -0.005"
         rpy="0 0 0" />
       <mass
-        value="0.14836" />
+        value="0.57" />
       <inertia
-        ixx="0.00013099"
-        ixy="6.6936E-21"
-        ixz="1.4318E-19"
-        iyy="0.00013099"
-        iyz="-5.3812E-21"
-        izz="0.00023781" />
+        ixx="0.000625231"
+        ixy="0"
+        ixz="0"
+        iyy="0.000625231"
+        iyz="0"
+        izz="0.00111328" />
     </inertial>
     <visual>
       <origin
@@ -129,11 +130,12 @@
     </visual>
     <collision>
       <origin
-        xyz="0 0 0"
+        xyz="0 0 -0.005"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://tracer2_description/meshes/left_Link.STL" />
+        <cylinder
+          radius="0.0625"
+          length="0.038" />
       </geometry>
     </collision>
   </link>
@@ -141,14 +143,14 @@
     name="left_joint"
     type="continuous">
     <origin
-      xyz="-0.018818 0.2537 -0.0905"
+      xyz="-0.018818 0.25735 -0.0905"
       rpy="1.5708 0 0" />
     <parent
       link="base_link" />
     <child
       link="left_Link" />
     <axis
-      xyz="0 0 1" />
+      xyz="0 0 -1" />
   </joint>
   <link
     name="right_front_link">
@@ -182,11 +184,11 @@
     </visual>
     <collision>
       <origin
-        xyz="0 0 0"
+        xyz="-0.0201 0 0.0739"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://tracer2_description/meshes/right_front_link.STL" />
+        <sphere
+          radius="0.02" />
       </geometry>
     </collision>
   </link>
@@ -235,11 +237,11 @@
     </visual>
     <collision>
       <origin
-        xyz="0 0 0"
+        xyz="-0.0201 0 0.0739"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://tracer2_description/meshes/right_rear_link.STL" />
+        <sphere
+          radius="0.02" />
       </geometry>
     </collision>
   </link>
@@ -288,11 +290,11 @@
     </visual>
     <collision>
       <origin
-        xyz="0 0 0"
+        xyz="-0.0201 0 -0.0739"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://tracer2_description/meshes/left_front_link.STL" />
+        <sphere
+          radius="0.02" />
       </geometry>
     </collision>
   </link>
@@ -313,17 +315,17 @@
     name="left_rear_link">
     <inertial>
       <origin
-        xyz="0 0 0"
+        xyz="-0.013166 -2.7397E-05 -0.04181"
         rpy="0 0 0" />
       <mass
-        value="0" />
+        value="0.2864" />
       <inertia
-        ixx="0"
-        ixy="0"
-        ixz="0"
-        iyy="0"
-        iyz="0"
-        izz="0" />
+        ixx="0.00029479"
+        ixy="-5.5901E-08"
+        ixz="-5.9543E-05"
+        iyy="0.00032696"
+        iyz="-1.5316E-07"
+        izz="0.00020885" />
     </inertial>
     <visual>
       <origin
@@ -341,11 +343,11 @@
     </visual>
     <collision>
       <origin
-        xyz="0 0 0"
+        xyz="-0.0201 0 -0.0739"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://tracer2_description/meshes/left_rear_link.STL" />
+        <sphere
+          radius="0.02" />
       </geometry>
     </collision>
   </link>
@@ -359,6 +361,32 @@
       link="base_link" />
     <child
       link="left_rear_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+<link
+    name="base_footprint" />
+<joint
+    name="base_footprint_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0.153"
+      rpy="0 0 0" />
+    <parent
+      link="base_footprint" />
+    <child
+      link="base_link" />
+  </joint>
+<joint
+    name="right_rear_joint"
+    type="fixed">
+    <origin
+      xyz="-0.27082 -0.183 -0.058"
+      rpy="3.1416 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_rear_link" />
     <axis
       xyz="0 0 0" />
   </joint>

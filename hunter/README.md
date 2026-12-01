@@ -5,7 +5,7 @@
 ## 1.Introduction of Function Package
 
 ```
-├── hunter2_base
+├── hunter2_description
 ├── hunter2_control
 ├── hunter2_gazebo
 ├── image
@@ -13,7 +13,7 @@
 └── steer_drive_controller
 ```
 
-​	hunter2_base: The folder is model file function package
+​	hunter2_description: The folder is model file function package
 
 ​	hunter2_control: The file is simulation controller function package
 
@@ -145,7 +145,7 @@ source devel/setup.bash
 ​		Run the start file of hunter2.0 and visualize the model in Rviz
 
 ```
-roslaunch hunter2_base display_xacro.launch
+roslaunch hunter2_description display_xacro.launch
 ```
 
 ![说明文字](image/rviz.png)

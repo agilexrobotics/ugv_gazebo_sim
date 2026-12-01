@@ -14,277 +14,369 @@
     <xacro:property name="base_y_size" value="0.380000" />
     <xacro:property name="base_z_size" value="0.210000" />
 
-    <xacro:property name="wheelbase" value="0.498" />
-    <xacro:property name="track" value="0.58306" />
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="wheelbase" value="0.494"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="track" value="0.386"/>
     <xacro:property name="wheel_vertical_offset" value="-0.0702" />
 
     <xacro:property name="wheel_length" value="1.1653e-01" />
-    <xacro:property name="wheel_radius" value="1.6459e-01" />
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="wheel_radius" value="${0.200/2}"/>
 
     <!-- Base link -->
-    <link name="base_link">
-        <visual>
-            <origin xyz="0 0 0" rpy="1.57 0 3.14 " />
-            <geometry>
-                <mesh filename="package://ranger_mini_v2/meshes/ranger_base.dae" />
-            </geometry>
-        </visual>
-        <collision>
-            <origin xyz="0 0 0.008" rpy="0 0 0" />
-            <geometry>
-                <box size="1 1 1"/>
-            </geometry>
-        </collision>
-        <collision>
-            <origin xyz="0 0 0" rpy="0 0 0" />
-            <geometry>
-                <box size="1 1 1"/>
-            </geometry>
-        </collision>
-    </link>
-
-   <link name="fl_steering_wheel_link">
-        <visual>
-            <origin xyz="0 0 0" rpy="1.57 0 3.14 " />
-            <geometry>
-                <cylinder radius="0.001" length="0.001"/>
-            </geometry>
-        </visual>
-        <collision>
-            <origin xyz="0 0 0.008" rpy="0 0 0" />
-            <geometry>
-                <box size="1 1 1"/>
-            </geometry>
-        </collision>
-        <collision>
-            <origin xyz="0 0 0" rpy="0 0 0" />
-            <geometry>
-                <cylinder radius="0.001" length="0.001"/>
-            </geometry>
-        </collision>
-    </link>
-    <joint name="fl_steering_wheel" type="revolute">
-        <origin xyz="0.23 0.206 -0.1" rpy="0 0 0" />
-        <parent link="base_link"/>
-        <child link="fl_steering_wheel_link"/>
-        <axis xyz="0 0 1" rpy="0 0 0" />
-        <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
-    </joint>
-
-        <link name="fl_wheel_link">
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="mesh_dir" value="package://ranger_mini_v3/meshes"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="part_mesh_scale" value="10 10 10"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="base_mesh_xyz" value="0 0 0"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="base_mesh_rpy" value="0 0 0"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="body_length" value="0.720"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="body_width" value="0.500"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="body_height" value="0.345"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="total_mass" value="78.0"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="wheel_mass" value="4.0"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="wheel_width" value="0.08"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="steer_mass" value="1.0"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="module_z" value="-0.10"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="wheel_drop" value="0.12"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="module_x" value="${wheelbase/2}"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="module_y" value="${track/2}"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="base_height" value="${wheel_radius + wheel_drop - module_z}"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="base_mass" value="${total_mass - 4*wheel_mass - 4*steer_mass}"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="box_bottom_z" value="-0.20"/>
+    <xacro:property xmlns:xacro="http://ros.org/wiki/xacro" name="box_top_z" value="${body_height - base_height}"/>
+    <xacro:macro xmlns:xacro="http://ros.org/wiki/xacro" name="box_inertia" params="m x y z">
+        <inertia ixx="${m*(y*y + z*z)/12}" ixy="0" ixz="0" iyy="${m*(x*x + z*z)/12}" iyz="0" izz="${m*(x*x + y*y)/12}"/>
+    </xacro:macro>
+    <xacro:macro xmlns:xacro="http://ros.org/wiki/xacro" name="wheel_inertia" params="m r h">
+        <inertia ixx="${m*(3*r*r + h*h)/12}" ixy="0" ixz="0" iyy="${m*r*r/2}" iyz="0" izz="${m*(3*r*r + h*h)/12}"/>
+    </xacro:macro>
+    <xacro:macro xmlns:xacro="http://ros.org/wiki/xacro" name="ranger_module" params="prefix sx sy">
+        <link name="${prefix}_steering_wheel_link">
             <inertial>
-                <mass value="8" />
-                <origin xyz="0 0 0" />
-                <inertia ixx="0.1171" ixy="0" ixz="0" iyy="0.1361" iyz="0" izz="0.1171" />
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <mass value="${steer_mass}"/>
+                <xacro:box_inertia m="${steer_mass}" x="0.1" y="0.1" z="0.1"/>
             </inertial>
             <visual>
-                <origin xyz="0.23 -0.2 0.1" rpy="1.57 0 0" />
+                <origin xyz="0 0 0" rpy="0 0 ${(1 + sy)/2*pi}"/>
                 <geometry>
-                    <mesh filename="package://ranger_mini_v2/meshes/fr.dae" />
+                    <mesh filename="${mesh_dir}/steering_wheel.dae" scale="${part_mesh_scale}"/>
                 </geometry>
             </visual>
             <collision>
-                <origin xyz="0 0 0" rpy="0 0 0" />
+                <origin xyz="0 0 0.008" rpy="0 0 0"/>
                 <geometry>
-                    <cylinder length="0.1" radius="0.1" />
+                    <cylinder radius="0.001" length="0.001"/>
                 </geometry>
-                     <contact>
+            </collision>
+        </link>
+
+        <joint name="${prefix}_steering_wheel" type="revolute">
+            <origin xyz="${sx*module_x} ${sy*module_y} ${module_z}" rpy="0 0 0"/>
+            <parent link="base_link"/>
+            <child link="${prefix}_steering_wheel_link"/>
+            <axis xyz="0 0 1"/>
+            <limit effort="5" velocity="6.28" lower="-2.1" upper="2.1"/>
+        </joint>
+
+        <link name="${prefix}_wheel_link">
+            <inertial>
+                <origin xyz="0 0 0"/>
+                <mass value="${wheel_mass}"/>
+                <xacro:wheel_inertia m="${wheel_mass}" r="${wheel_radius}" h="${wheel_width}"/>
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="${(1 - sy)/2*pi} 0 0"/>
+                <geometry>
+                    <mesh filename="${mesh_dir}/wheel_v3.dae" scale="${part_mesh_scale}"/>
+                </geometry>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="1.57 0 0"/>
+                <geometry>
+                    <cylinder length="${wheel_width}" radius="${wheel_radius}"/>
+                </geometry>
+                <contact>
+                    <ode>
+                        <min_depth>0.001</min_depth>
+                    </ode>
+                </contact>
+            </collision>
+        </link>
+
+        <joint name="${prefix}_wheel" type="continuous">
+            <origin xyz="0 0 ${-wheel_drop}" rpy="0 0 0"/>
+            <parent link="${prefix}_steering_wheel_link"/>
+            <child link="${prefix}_wheel_link"/>
+            <axis xyz="0 1 0"/>
+            <limit effort="100" velocity="10"/>
+        </joint>
+    </xacro:macro>
+    <link name="base_footprint"/>
+    <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin rpy="0 0 0" xyz="0 0 0.32"/>
+  </joint>
+    <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="58.0"/>
+      <inertia ixx="1.7836208333333332" ixy="0" ixz="0" iyy="3.0808874999999993" iyz="0" izz="3.7139333333333333"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://ranger_mini_v2/meshes/ranger_base.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 -0.08750000000000002"/>
+      <geometry>
+        <box size="0.72 0.5 0.22499999999999998"/>
+      </geometry>
+    </collision>
+  </link>
+
+   <link name="fl_steering_wheel_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001666666666666667" ixy="0" ixz="0" iyy="0.001666666666666667" iyz="0" izz="0.001666666666666667"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://ranger_mini_v3/meshes/steering_wheel.dae" scale="10 10 10"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.008" rpy="0 0 0" />
+      <geometry>
+        <cylinder length="0.001" radius="0.001"/>
+      </geometry>
+    </collision>
+  </link>
+    <joint name="fl_steering_wheel" type="revolute">
+    <origin rpy="0 0 0" xyz="0.247 0.193 -0.1"/>
+    <parent link="base_link"/>
+    <child link="fl_steering_wheel_link"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
+  </joint>
+
+        <link name="fl_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="4.0"/>
+      <inertia ixx="0.012133333333333336" ixy="0" ixz="0" iyy="0.020000000000000004" iyz="0" izz="0.012133333333333336"/>
+    </inertial>
+    <visual>
+      <origin rpy="0.0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://ranger_mini_v3/meshes/wheel_v3.dae" scale="10 10 10"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.57 0 0" xyz="0 0 0"/>
+      <geometry>
+        <cylinder length="0.08" radius="0.1"/>
+      </geometry>
+      <contact>
                          <ode>
                         <min_depth>0.001</min_depth>
                          </ode>
                     </contact>
-            </collision>
-        </link>
+    </collision>
+  </link>
 
         <joint name="fl_wheel" type="continuous">
-            <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
-            <parent link="fl_steering_wheel_link"/>
-            <child link="fl_wheel_link"/>
-            <axis xyz="0 0 1" rpy="0 0 0" />
-        </joint>
+    <origin rpy="0 0 0" xyz="0 0 -0.12"/>
+    <parent link="fl_steering_wheel_link"/>
+    <child link="fl_wheel_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="10"/>
+  </joint>
 
 
    <link name="fr_steering_wheel_link">
-        <visual>
-            <origin xyz="0 0 0" rpy="1.57 0 3.14 " />
-            <geometry>
-                <cylinder radius="0.001" length="0.001"/>
-            </geometry>
-        </visual>
-        <collision>
-            <origin xyz="0 0 0.008" rpy="0 0 0" />
-            <geometry>
-                <box size="1 1 1"/>
-            </geometry>
-        </collision>
-        <collision>
-            <origin xyz="0 0 0" rpy="0 0 0" />
-            <geometry>
-                <cylinder radius="0.001" length="0.001"/>
-            </geometry>
-        </collision>
-    </link>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001666666666666667" ixy="0" ixz="0" iyy="0.001666666666666667" iyz="0" izz="0.001666666666666667"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0.0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://ranger_mini_v3/meshes/steering_wheel.dae" scale="10 10 10"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.008" rpy="0 0 0" />
+      <geometry>
+        <cylinder length="0.001" radius="0.001"/>
+      </geometry>
+    </collision>
+  </link>
     <joint name="fr_steering_wheel" type="revolute">
-        <origin xyz="0.23 -0.206 -0.1" rpy="0 0 0" />
-        <parent link="base_link"/>
-        <child link="fr_steering_wheel_link"/>
-        <axis xyz="0 0 1" rpy="0 0 0" />
-        <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
-    </joint>
+    <origin rpy="0 0 0" xyz="0.247 -0.193 -0.1"/>
+    <parent link="base_link"/>
+    <child link="fr_steering_wheel_link"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
+  </joint>
 
         <link name="fr_wheel_link">
-            <inertial>
-                <mass value="8" />
-                <origin xyz="0 0 0" />
-                <inertia ixx="0.1171" ixy="0" ixz="0" iyy="0.1361" iyz="0" izz="0.1171" />
-            </inertial>
-            <visual>
-                <origin xyz="0.23 0.2 0.1" rpy="1.57 0 0" />
-                <geometry>
-                    <mesh filename="package://ranger_mini_v2/meshes/fl.dae" />
-                </geometry>
-            </visual>
-            <collision>
-                <origin xyz="0 0 0" rpy="0 0 0" />
-                <geometry>
-                    <cylinder length="0.1" radius="0.1" />
-                </geometry>
-                     <contact>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="4.0"/>
+      <inertia ixx="0.012133333333333336" ixy="0" ixz="0" iyy="0.020000000000000004" iyz="0" izz="0.012133333333333336"/>
+    </inertial>
+    <visual>
+      <origin rpy="3.141592653589793 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://ranger_mini_v3/meshes/wheel_v3.dae" scale="10 10 10"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.57 0 0" xyz="0 0 0"/>
+      <geometry>
+        <cylinder length="0.08" radius="0.1"/>
+      </geometry>
+      <contact>
                          <ode>
                         <min_depth>0.001</min_depth>
                          </ode>
                     </contact>
-            </collision>
-        </link>
+    </collision>
+  </link>
 
         <joint name="fr_wheel" type="continuous">
-            <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
-            <parent link="fr_steering_wheel_link"/>
-            <child link="fr_wheel_link"/>
-            <axis xyz="0 0 1" rpy="0 0 0" />
-        </joint>
+    <origin rpy="0 0 0" xyz="0 0 -0.12"/>
+    <parent link="fr_steering_wheel_link"/>
+    <child link="fr_wheel_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="10"/>
+  </joint>
 
 
    <link name="rl_steering_wheel_link">
-        <visual>
-            <origin xyz="0 0 0" rpy="1.57 0 3.14 " />
-            <geometry>
-                <cylinder radius="0.001" length="0.001"/>
-            </geometry>
-        </visual>
-        <collision>
-            <origin xyz="0 0 0.008" rpy="0 0 0" />
-            <geometry>
-                <box size="1 1 1"/>
-            </geometry>
-        </collision>
-        <collision>
-            <origin xyz="0 0 0" rpy="0 0 0" />
-            <geometry>
-                <cylinder radius="0.001" length="0.001"/>
-            </geometry>
-        </collision>
-    </link>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001666666666666667" ixy="0" ixz="0" iyy="0.001666666666666667" iyz="0" izz="0.001666666666666667"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://ranger_mini_v3/meshes/steering_wheel.dae" scale="10 10 10"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.008" rpy="0 0 0" />
+      <geometry>
+        <cylinder length="0.001" radius="0.001"/>
+      </geometry>
+    </collision>
+  </link>
     <joint name="rl_steering_wheel" type="revolute">
-        <origin xyz="-0.23 0.206 -0.1" rpy="0 0 0" />
-        <parent link="base_link"/>
-        <child link="rl_steering_wheel_link"/>
-        <axis xyz="0 0 1" rpy="0 0 0" />
-        <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
-    </joint>
+    <origin rpy="0 0 0" xyz="-0.247 0.193 -0.1"/>
+    <parent link="base_link"/>
+    <child link="rl_steering_wheel_link"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
+  </joint>
 
 
         <link name="rl_wheel_link">
-            <inertial>
-                <mass value="8" />
-                <origin xyz="0 0 0" />
-                <inertia ixx="0.1171" ixy="0" ixz="0" iyy="0.1361" iyz="0" izz="0.1171" />
-            </inertial>
-            <visual>
-                <origin xyz="0.23 -0.2 0.1" rpy="1.57 0 0" />
-                <geometry>
-                    <mesh filename="package://ranger_mini_v2/meshes/fr.dae" />
-                </geometry>
-            </visual>
-            <collision>
-                <origin xyz="0 0 0" rpy="0 0 0" />
-                <geometry>
-                    <cylinder length="0.1" radius="0.1" />
-                </geometry>
-                     <contact>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="4.0"/>
+      <inertia ixx="0.012133333333333336" ixy="0" ixz="0" iyy="0.020000000000000004" iyz="0" izz="0.012133333333333336"/>
+    </inertial>
+    <visual>
+      <origin rpy="0.0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://ranger_mini_v3/meshes/wheel_v3.dae" scale="10 10 10"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.57 0 0" xyz="0 0 0"/>
+      <geometry>
+        <cylinder length="0.08" radius="0.1"/>
+      </geometry>
+      <contact>
                          <ode>
                         <min_depth>0.001</min_depth>
                          </ode>
                     </contact>
-            </collision>
-        </link>
+    </collision>
+  </link>
 
         <joint name="rl_wheel" type="continuous">
-            <origin xyz="0.0 0.0 0.0 " rpy="0 0 0" />
-            <parent link="rl_steering_wheel_link"/>
-            <child link="rl_wheel_link"/>
-            <axis xyz="0 0 1" rpy="0 0 0" />
-        </joint>
+    <origin rpy="0 0 0" xyz="0 0 -0.12"/>
+    <parent link="rl_steering_wheel_link"/>
+    <child link="rl_wheel_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="10"/>
+  </joint>
 
 
    <link name="rr_steering_wheel_link">
-        <visual>
-            <origin xyz="0 0 0" rpy="1.57 0 3.14 " />
-            <geometry>
-                <cylinder radius="0.001" length="0.001"/>
-            </geometry>
-        </visual>
-        <collision>
-            <origin xyz="0 0 0.008" rpy="0 0 0" />
-            <geometry>
-                <box size="1 1 1"/>
-            </geometry>
-        </collision>
-        <collision>
-            <origin xyz="0 0 0" rpy="0 0 0" />
-            <geometry>
-                <cylinder radius="0.001" length="0.001"/>
-            </geometry>
-        </collision>
-    </link>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.001666666666666667" ixy="0" ixz="0" iyy="0.001666666666666667" iyz="0" izz="0.001666666666666667"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0.0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://ranger_mini_v3/meshes/steering_wheel.dae" scale="10 10 10"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.008" rpy="0 0 0" />
+      <geometry>
+        <cylinder length="0.001" radius="0.001"/>
+      </geometry>
+    </collision>
+  </link>
     <joint name="rr_steering_wheel" type="revolute">
-        <origin xyz="-0.23 -0.206 -0.1" rpy="0 0 0" />
-        <parent link="base_link"/>
-        <child link="rr_steering_wheel_link"/>
-        <axis xyz="0 0 1" rpy="0 0 0" />
-        <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
-    </joint>
+    <origin rpy="0 0 0" xyz="-0.247 -0.193 -0.1"/>
+    <parent link="base_link"/>
+    <child link="rr_steering_wheel_link"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="5" velocity="6.28"  lower="-2.1" upper="2.1" />
+  </joint>
 
         <link name="rr_wheel_link">
-            <inertial>
-                <mass value="8" />
-                <origin xyz="0 0 0" />
-                <inertia ixx="0.1171" ixy="0" ixz="0" iyy="0.1361" iyz="0" izz="0.1171" />
-            </inertial>
-            <visual>
-                <origin xyz="0.23 0.2 0.1" rpy="1.57 0 0" />
-                <geometry>
-                    <mesh filename="package://ranger_mini_v2/meshes/fl.dae" />
-                </geometry>
-            </visual>
-            <collision>
-                <origin xyz="0 0 0" rpy="0 0 0" />
-                <geometry>
-                    <cylinder length="0.1" radius="0.1" />
-                </geometry>
-                     <contact>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="4.0"/>
+      <inertia ixx="0.012133333333333336" ixy="0" ixz="0" iyy="0.020000000000000004" iyz="0" izz="0.012133333333333336"/>
+    </inertial>
+    <visual>
+      <origin rpy="3.141592653589793 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://ranger_mini_v3/meshes/wheel_v3.dae" scale="10 10 10"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.57 0 0" xyz="0 0 0"/>
+      <geometry>
+        <cylinder length="0.08" radius="0.1"/>
+      </geometry>
+      <contact>
                          <ode>
                         <min_depth>0.001</min_depth>
                          </ode>
                     </contact>
-            </collision>
-        </link>
+    </collision>
+  </link>
 
         <joint name="rr_wheel" type="continuous">
-            <origin xyz="0.0 0.0 0.0 " rpy="0 0 0" />
-            <parent link="rr_steering_wheel_link"/>
-            <child link="rr_wheel_link"/>
-            <axis xyz="0 0 1" rpy="0 0 0" />
-        </joint>
+    <origin rpy="0 0 0" xyz="0 0 -0.12"/>
+    <parent link="rr_steering_wheel_link"/>
+    <child link="rr_wheel_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="10"/>
+  </joint>
 
 </robot>

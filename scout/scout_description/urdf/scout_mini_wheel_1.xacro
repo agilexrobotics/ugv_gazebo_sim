@@ -27,9 +27,8 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSI
 -->
 <robot xmlns:xacro="http://ros.org/wiki/xacro" name="scout_wheel">
 
-  <xacro:macro name="scout_mini_wheel_1" params="wheel_prefix wheel_diameter wheel_width *joint_pose">
-    <xacro:property name="wheel_radius" value="${wheel_diameter / 2}" />
-            <link name="${wheel_prefix}_wheel_link">
+  <xacro:macro name="scout_mini_wheel_1" params="wheel_prefix *joint_pose">
+        <link name="${wheel_prefix}_wheel_link">
             <!--<inertial>
                 <mass value="3" />
                 <origin
@@ -44,13 +43,14 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSI
                 </geometry>
             </visual>-->
             <inertial>
-                <mass value="3" />
+                <mass value="4.2" />
                 <origin xyz="0 0 0" />
-                <inertia 
-                    ixx="0.006564" ixy="0" ixz="0"
-                    iyy="0.006564" iyz="0" 
-                    izz="0.0096"/>
-              </inertial>                
+                <!-- solid cylinder, axis along z -->
+                <inertia ixx="${4.2*(3*wheel_radius*wheel_radius+wheel_length*wheel_length)/12}" ixy="0" ixz="0"
+                         iyy="${4.2*(3*wheel_radius*wheel_radius+wheel_length*wheel_length)/12}" iyz="0"
+                         izz="${4.2*wheel_radius*wheel_radius/2}" />
+                <!--<inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />-->
+            </inertial>
             <visual>
                 <origin xyz="0 0 0" rpy="0 0 0" />
                 <geometry>
@@ -59,13 +59,11 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSI
             </visual>
             <collision>
               <origin
-                xyz="0 0 0.03"
+                xyz="0 0 0"
                 rpy="0 0 0" />
               <geometry>
-                <!-- <mesh
-                  filename="package://scout_description/meshes/wheel.dae" /> -->
-                  <cylinder radius="0.08" length="0.084"/>
-
+                <mesh
+                  filename="package://scout_description/meshes/wheel.dae" />
               </geometry>
             </collision>
         </link>

@@ -34,16 +34,22 @@
     <xacro:property name="wheel_radius" value="1.600e-01" />
 
     <!-- Base link -->
-    <link name="base_link">
+    <link name="inertial_link">
         <inertial>
-            <origin
-                xyz="0.0 0.0 0.0"
-                rpy="0 0 0" />
-            <mass
-                value="10" />
-            <inertia ixx="0.1354" ixy="0" ixz="0"
-             iyy="0.1354" iyz="0" izz="0.2667"/>
+            <mass value="60" />
+            <origin xyz="0.0 0.0 0.0" />
+            <!-- solid box inertia from base size -->
+            <inertia ixx="${60*(base_y_size*base_y_size+base_z_size*base_z_size)/12}" ixy="0" ixz="0"
+                     iyy="${60*(base_x_size*base_x_size+base_z_size*base_z_size)/12}" iyz="0"
+                     izz="${60*(base_x_size*base_x_size+base_y_size*base_y_size)/12}" />
         </inertial>
+    </link>
+    <joint name="inertial_joint" type="fixed">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <parent link="base_link" />
+        <child link="inertial_link" />
+    </joint>
+    <link name="base_link">
         <visual>
             <origin
                     xyz="0 0 0.0"
@@ -55,11 +61,10 @@
         <collision>
             <origin
                     xyz="0 0 0"
-                    rpy="0 0 0" />
+                    rpy="1.57 0 -1.57" />
           <geometry>
-            <!-- <mesh
-              filename="package://scout_description/meshes/scout_mini_base_link2.dae" /> -->
-              <box size="0.4 0.4 0.05"/>
+            <mesh
+              filename="package://scout_description/meshes/scout_mini_base_link2.dae" />
           </geometry>
         </collision>
     </link>
@@ -216,25 +221,25 @@
     <!-- Scout wheel macros -->
     <!-- wheel labeled from 0 to 3, conter-clockwise, starting from front right wheel -->
     <!-- motor 1 and 2 (left side) are mechanically installed in a reversed direction -->
-    <xacro:scout_mini_wheel_1 wheel_prefix="front_left" wheel_diameter="${wheel_diameter}" wheel_width="${wheel_width}">
+    <xacro:scout_mini_wheel_1 wheel_prefix="front_left">
     <!--<origin
             xyz="0 0 0"
             rpy="0 0 0" />-->
         <origin xyz="${wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="-1.57 0 0" />
     </xacro:scout_mini_wheel_1>
-    <xacro:scout_mini_wheel_2 wheel_prefix="rear_left" wheel_diameter="${wheel_diameter}" wheel_width="${wheel_width}">
+    <xacro:scout_mini_wheel_2 wheel_prefix="rear_left">
     <!--<origin
             xyz="0 0 0"
             rpy="0 0 0" />-->
         <origin xyz="${-wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="-1.57 0 0" />
     </xacro:scout_mini_wheel_2>
-    <xacro:scout_mini_wheel_3 wheel_prefix="front_right" wheel_diameter="${wheel_diameter}" wheel_width="${wheel_width}">
+    <xacro:scout_mini_wheel_3 wheel_prefix="front_right">
     <!--<origin
             xyz="0 0 0"
             rpy="0 0 0" />-->
         <origin xyz="${wheelbase/2} ${-track/2} ${wheel_vertical_offset+0.001}" rpy="1.57 0 0" />
     </xacro:scout_mini_wheel_3>
-    <xacro:scout_mini_wheel_4 wheel_prefix="rear_right" wheel_diameter="${wheel_diameter}" wheel_width="${wheel_width}">
+    <xacro:scout_mini_wheel_4 wheel_prefix="rear_right">
     <!--<origin
            xyz="0 0 0"
            rpy="0 0 0" />-->

@@ -10,7 +10,7 @@
     name="spawn_model"
     pkg="gazebo_ros"
     type="spawn_model"
-    args="-file $(find hunter2_base)/urdf/hunter2_base.urdf -urdf -model hunter2_base"
+    args="-file $(find hunter2_description)/urdf/hunter2_base.urdf -urdf -model hunter2_base"
     output="screen" />
   <node
     name="fake_joint_calibration"

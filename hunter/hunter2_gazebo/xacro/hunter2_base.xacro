@@ -5,7 +5,6 @@
 
 <robot name="hunter2" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <xacro:include filename="$(find hunter2_base)/urdf/inertials.xacro"/>
   <!-- <xacro:include filename="$(find hunter2_gazebo)/xacro/hunter2.gazebo"/> -->
   <link
     name="base_link">
@@ -29,7 +28,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/base_link.STL" />
+          filename="package://hunter2_description/meshes/base_link.STL" />
       </geometry>
       <material
         name="">
@@ -43,7 +42,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/base_link.STL" />
+          filename="package://hunter2_description/meshes/base_link.STL" />
       </geometry>
     </collision>
   </link>
@@ -70,7 +69,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_1.STL" />
+          filename="package://hunter2_description/meshes/wheel_1.STL" />
       </geometry>
       <material
         name="">
@@ -84,7 +83,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_1.STL" />
+          filename="package://hunter2_description/meshes/wheel_1.STL" />
       </geometry>
     </collision>
   </link>
@@ -141,7 +140,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_2.STL" />
+          filename="package://hunter2_description/meshes/wheel_2.STL" />
       </geometry>
       <material
         name="">
@@ -155,7 +154,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_2.STL" />
+          filename="package://hunter2_description/meshes/wheel_2.STL" />
       </geometry>
     </collision>
   </link>
@@ -280,7 +279,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_3.STL" />
+          filename="package://hunter2_description/meshes/wheel_3.STL" />
       </geometry>
       <material
         name="">
@@ -294,7 +293,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_3.STL" />
+          filename="package://hunter2_description/meshes/wheel_3.STL" />
       </geometry>
     </collision>
   </link>
@@ -421,7 +420,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_4.STL" />
+          filename="package://hunter2_description/meshes/wheel_4.STL" />
       </geometry>
       <material
         name="">
@@ -435,7 +434,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://hunter2_base/meshes/wheel_4.STL" />
+          filename="package://hunter2_description/meshes/wheel_4.STL" />
       </geometry>
     </collision>
   </link>
@@ -476,6 +475,20 @@
   <xacro:property name="wheel_mass" value="1" />
 
     <link name="rear_wheel_link">
+      <inertial>
+      <origin
+        xyz="-0.02 0.0031269 -0.12735"
+        rpy="0 0 0" />
+      <mass
+        value="0.049179" />
+      <inertia
+        ixx="1.1821E-06"
+        ixy="9.6965E-13"
+        ixz="-3.1553E-12"
+        iyy="9.5276E-07"
+        iyz="1.2428E-08"
+        izz="1.0913E-06" />
+      </inertial>
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry>
@@ -489,10 +502,8 @@
           <cylinder radius="${wheel_radius}" length="${wheel_thickness}"/>
         </geometry>
       </collision>
-      <xacro:solid_cylinder_inertial 
-          rpy="0 0 0" xyz="0 0 0"
-          mass="${wheel_mass}"
-          radius="${wheel_radius}" length="${wheel_thickness}" />
+
+
     </link>
 
     <joint name="rear_wheel_joint" type="continuous">
@@ -519,6 +530,20 @@
     </transmission>
 
         <link name="front_wheel_link">
+      <inertial>
+      <origin
+        xyz="-0.02 0.0031269 -0.12735"
+        rpy="0 0 0" />
+      <mass
+        value="0.049179" />
+      <inertia
+        ixx="1.1821E-06"
+        ixy="9.6965E-13"
+        ixz="-3.1553E-12"
+        iyy="9.5276E-07"
+        iyz="1.2428E-08"
+        izz="1.0913E-06" />
+      </inertial>
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry>
@@ -532,10 +557,7 @@
           <cylinder radius="${wheel_radius}" length="${wheel_thickness}"/>
         </geometry>
       </collision>
-      <xacro:solid_cylinder_inertial 
-          rpy="0 0 0" xyz="0 0 0"
-          mass="${wheel_mass}"
-          radius="${wheel_radius}" length="${wheel_thickness}" />
+
     </link>
 
     <joint name="front_steer_joint" type="continuous">

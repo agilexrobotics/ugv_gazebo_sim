@@ -10,15 +10,16 @@
       <origin
         xyz="0.0212410555532523 0.00475458359568469 -0.127580557949736"
         rpy="0 0 0" />
+      <!-- Bunker spec - 1023x778x400 mm, 150 kg total. base = 150 - 6.487 (wheels), box inertia -->
       <mass
-        value="22" />
+        value="143.513" />
       <inertia
-        ixx="0.607716166684979"
-        ixy="1.92178193996147E-05"
-        ixz="-0.036532069356182"
-        iyy="1.70041426855404"
-        iyz="2.16963122007266E-05"
-        izz="1.84232351935185" />
+        ixx="9.152"
+        ixy="0"
+        ixz="0"
+        iyy="14.429"
+        iyz="0"
+        izz="19.755" />
     </inertial>
     <visual>
       <origin
@@ -86,7 +87,7 @@
   </link>
   <joint
     name="wheel1_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="0.44403 0.3495 -0.12853"
       rpy="1.5708 0 -3.1416" />
@@ -95,13 +96,7 @@
     <child
       link="wheel1_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 1" />  </joint>
   <link
     name="wheel1.1_Link">
     <inertial>
@@ -144,7 +139,7 @@
   </link>
   <joint
     name="wheel1.1_jont"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="0.37551 0.3495 -0.22305"
       rpy="1.5708 0 -3.1416" />
@@ -153,13 +148,7 @@
     <child
       link="wheel1.1_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 1" />  </joint>
   <link
     name="wheel1.2_Link">
     <inertial>
@@ -202,7 +191,7 @@
   </link>
   <joint
     name="wheel1.2_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="0.29039 0.3495 -0.28104"
       rpy="1.5708 0 -3.1416" />
@@ -211,13 +200,7 @@
     <child
       link="wheel1.2_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 1" />  </joint>
   <link
     name="wheel1.3_Link">
     <inertial>
@@ -260,7 +243,7 @@
   </link>
   <joint
     name="wheel1.3_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="0.29603 0.3495 -0.087"
       rpy="1.5708 0 -3.1416" />
@@ -269,13 +252,7 @@
     <child
       link="wheel1.3_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 -1" />  </joint>
   <link
     name="wheel2_Link">
     <inertial>
@@ -318,7 +295,7 @@
   </link>
   <joint
     name="wheel2_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="0.44403 -0.3495 -0.12853"
       rpy="1.5708 0 -3.1416" />
@@ -327,13 +304,7 @@
     <child
       link="wheel2_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 -1" />  </joint>
   <link
     name="wheel2.1_Link">
     <inertial>
@@ -376,7 +347,7 @@
   </link>
   <joint
     name="wheel2.1_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="0.37551 -0.3495 -0.22305"
       rpy="1.5708 0 -3.1416" />
@@ -385,13 +356,7 @@
     <child
       link="wheel2.1_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 -1" />  </joint>
   <link
     name="wheel2.2_Link">
     <inertial>
@@ -434,7 +399,7 @@
   </link>
   <joint
     name="wheel2.2_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="0.29039 -0.3495 -0.28104"
       rpy="1.5708 0 -3.1416" />
@@ -443,13 +408,7 @@
     <child
       link="wheel2.2_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 -1" />  </joint>
   <link
     name="wheel2.3_Link">
     <inertial>
@@ -492,7 +451,7 @@
   </link>
   <joint
     name="wheel2.3_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="0.29603 -0.3495 -0.087"
       rpy="1.5708 0 -3.1416" />
@@ -501,13 +460,7 @@
     <child
       link="wheel2.3_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 1" />  </joint>
   <link
     name="wheel3_Link">
     <inertial>
@@ -550,7 +503,7 @@
   </link>
   <joint
     name="wheel3_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="-0.38871 0.295 -0.19381"
       rpy="1.5708 0 -3.1416" />
@@ -559,13 +512,7 @@
     <child
       link="wheel3_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 -1" />  </joint>
   <link
     name="wheel3.1_Link">
     <inertial>
@@ -608,7 +555,7 @@
   </link>
   <joint
     name="wheel3.1_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="-0.23111 0.3495 -0.27671"
       rpy="1.5708 0 -3.1416" />
@@ -617,13 +564,7 @@
     <child
       link="wheel3.1_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 1" />  </joint>
   <link
     name="wheel3.2_Link">
     <inertial>
@@ -666,7 +607,7 @@
   </link>
   <joint
     name="wheel3.2_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="0.043885 0.3495 -0.27671"
       rpy="1.5708 0 -3.1416" />
@@ -675,13 +616,7 @@
     <child
       link="wheel3.2_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 1" />  </joint>
   <link
     name="wheel3.3_Link">
     <inertial>
@@ -724,7 +659,7 @@
   </link>
   <joint
     name="wheel3.3_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="-0.28597 0.3495 -0.087"
       rpy="1.5708 0 -3.1416" />
@@ -733,13 +668,7 @@
     <child
       link="wheel3.3_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 -1" />  </joint>
   <link
     name="wheel4_Link">
     <inertial>
@@ -782,7 +711,7 @@
   </link>
   <joint
     name="wheel4_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="-0.38871 -0.295 -0.19381"
       rpy="1.5708 0 -3.1416" />
@@ -791,13 +720,7 @@
     <child
       link="wheel4_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 1" />  </joint>
   <link
     name="wheel4.1_Link">
     <inertial>
@@ -840,7 +763,7 @@
   </link>
   <joint
     name="wheel4.1_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="-0.23111 -0.3495 -0.27671"
       rpy="1.5708 0 -3.1416" />
@@ -849,13 +772,7 @@
     <child
       link="wheel4.1_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 -1" />  </joint>
   <link
     name="wheel4.2_Link">
     <inertial>
@@ -898,7 +815,7 @@
   </link>
   <joint
     name="wheel4.2_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="0.043885 -0.3495 -0.27671"
       rpy="1.5708 0 -3.1416" />
@@ -907,13 +824,7 @@
     <child
       link="wheel4.2_Link" />
     <axis
-      xyz="0 0 -1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 -1" />  </joint>
   <link
     name="wheel4.3_Link">
     <inertial>
@@ -956,7 +867,7 @@
   </link>
   <joint
     name="wheel4.3_joint"
-    type="revolute">
+    type="continuous">
     <origin
       xyz="-0.28597 -0.3495 -0.087"
       rpy="1.5708 0 -3.1416" />
@@ -965,12 +876,6 @@
     <child
       link="wheel4.3_Link" />
     <axis
-      xyz="0 0 1" />
-    <limit
-      lower="-180"
-      upper="180"
-      effort="0"
-      velocity="0" />
-  </joint>
+      xyz="0 0 1" />  </joint>
 
 </robot>

@@ -4,9 +4,9 @@
     <xacro:macro name="rl_castor" params="wheel_prefix *joint_pose">
         <link name="${wheel_prefix}_link">
             <inertial>
-                <mass value="1" />
-                <origin xyz="0 0 0" />
-                <inertia ixx="0.7171" ixy="0" ixz="0" iyy="0.1361" iyz="0" izz="0.7171" />
+                <mass value="${castor_mount_mass}" />
+                <origin xyz="${castor_mount_com}" />
+                <xacro:box_inertia m="${castor_mount_mass}" x="${castor_mount_x}" y="${castor_mount_y}" z="${castor_mount_z}" />
             </inertial>
             <visual>
                    <geometry>

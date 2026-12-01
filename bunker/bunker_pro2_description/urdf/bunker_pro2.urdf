@@ -11,7 +11,7 @@
         xyz="-0.0501243835653207 1.13148717175715E-05 -0.171970090908704"
         rpy="0 0 0" />
       <mass
-        value="117.130114034265" />
+        value="225" />
       <inertia
         ixx="2.43689701537572"
         ixy="0.000532557188817471"
@@ -26,7 +26,7 @@
         rpy="0 0 0" />
       <geometry>
         <mesh
-          filename="package://bunker_pro2/meshes/base_link.STL" />
+          filename="package://bunker_pro2_description/meshes/base_link.STL" />
       </geometry>
       <material
         name="">
@@ -36,11 +36,11 @@
     </visual>
     <collision>
       <origin
-        xyz="0 0 0"
+        xyz="-0.0855 0.0003 -0.2116"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://bunker_pro2/meshes/base_link.STL" />
+        <box
+          size="1.067 0.789 0.455" />
       </geometry>
     </collision>
   </link>

@@ -10,7 +10,7 @@
     name="spawn_model"
     pkg="gazebo_ros"
     type="spawn_model"
-    args="-file $(find bunker_pro2)/urdf/bunker_pro2.urdf -urdf -model robot_description"
+    args="-file $(find bunker_mini_description)/urdf/bunker_mini.urdf -urdf -model bunker_mini"
     output="screen" />
   <node
     name="fake_joint_calibration"

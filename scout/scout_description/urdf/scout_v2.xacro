@@ -54,12 +54,15 @@
 
     <link name="inertial_link">
         <inertial>
-            <mass value="40" />
+            <mass value="50" />
             <!-- <mass value="50" /> -->
             <!-- <origin xyz="-0.00065 -0.085 0.062" />
             <inertia ixx="0.6022" ixy="-0.02364" ixz="-0.1197" iyy="1.7386" iyz="-0.001544" izz="2.0296" /> -->
             <origin xyz="0.0 0.0 0.0" />
-            <inertia ixx="2.288641" ixy="0" ixz="0" iyy="5.103976" iyz="0" izz="3.431465" />
+            <!-- solid box inertia from base size -->
+            <inertia ixx="${50*(base_y_size*base_y_size+base_z_size*base_z_size)/12}" ixy="0" ixz="0"
+                     iyy="${50*(base_x_size*base_x_size+base_z_size*base_z_size)/12}" iyz="0"
+                     izz="${50*(base_x_size*base_x_size+base_y_size*base_y_size)/12}" />
         </inertial>
     </link>
 
@@ -86,12 +89,12 @@
     <xacro:scout_wheel_type2 wheel_prefix="front_left">
         <origin xyz="${wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 0 0" />
     </xacro:scout_wheel_type2>
-    <xacro:scout_wheel_type1 wheel_prefix="rear_left">
+    <xacro:scout_wheel_type2 wheel_prefix="rear_left">
         <origin xyz="${-wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 0 0" />
-    </xacro:scout_wheel_type1>
-    <xacro:scout_wheel_type2 wheel_prefix="rear_right">
-        <origin xyz="${-wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="3.14 0 0" />
     </xacro:scout_wheel_type2>
+    <xacro:scout_wheel_type1 wheel_prefix="rear_right">
+        <origin xyz="${-wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="3.14 0 0" />
+    </xacro:scout_wheel_type1>
 
     <!-- Additional definitions -->
     <xacro:include filename="$(arg urdf_extras)" />

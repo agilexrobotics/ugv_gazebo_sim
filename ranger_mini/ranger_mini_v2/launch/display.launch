@@ -1,9 +1,9 @@
 <launch>
   <arg
-    name="model" />
+    name="model" default="$(find ranger_mini_v2)/urdf/ranger_mini.xacro" />
   <param
     name="robot_description"
-    textfile="$(find ranger_mini_v2)/urdf/ranger_mini.xacro" />
+    command="$(find xacro)/xacro '$(arg model)'" />
   <node
     name="joint_state_publisher_gui"
     pkg="joint_state_publisher_gui"
