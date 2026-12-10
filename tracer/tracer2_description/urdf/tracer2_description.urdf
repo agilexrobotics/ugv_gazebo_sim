@@ -127,6 +127,7 @@
       link="right_link" />
     <axis
       xyz="0 0 1" />
+    <limit effort="15.24" velocity="26.180"/>
   </joint>
   <link
     name="left_Link">
@@ -181,6 +182,7 @@
       link="left_Link" />
     <axis
       xyz="0 0 -1" />
+    <limit effort="15.24" velocity="26.180"/>
   </joint>
   <link
     name="right_front_link">
